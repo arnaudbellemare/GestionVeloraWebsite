@@ -47,3 +47,16 @@ Paramètres recommandés pour AI search/chat :
 ## Thème
 
 Bouton lune/soleil dans le header pour basculer entre mode clair et sombre.
+
+## Dates de contenu
+
+`src/data/pageDates.ts` centralise les dates vérifiées des pages statiques et
+reprend les `dateModified` des articles et comparatifs. Les deux générateurs de
+sitemap et les copies Markdown utilisent ces mêmes dates. Sans date vérifiée,
+omettre `lastmod` et `dateModified` : ne pas utiliser la date du build, le mtime,
+ni convertir une vérification mensuelle de chiffres en date de révision de page.
+
+Après une modification substantielle, mettre à jour la date du contenu concerné
+avec sa preuve éditoriale ou son commit. Une correction de métadonnées seule ne
+justifie pas de rafraîchir toutes les dates. Vérification locale :
+`npm run build`, `npm run sitemap`, puis `npm run test:dates`.

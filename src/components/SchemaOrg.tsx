@@ -3,6 +3,7 @@ import { blogCoverUrl } from "../lib/blogImages";
 import { useTranslation } from "react-i18next";
 import { useLocation, useParams } from "react-router-dom";
 import { ARTICLE_AUTHOR_BIO } from "../data/author";
+import { HOMEPAGE_DATE_MODIFIED } from "../data/pageDates";
 import { withCurrentPageBreadcrumbItem } from "../data/breadcrumbSchema";
 import { buildFaqPageSchema } from "../data/faqPageSchema";
 import {
@@ -21,14 +22,12 @@ import {
   CALCULATOR_PAGE,
   REFERENCE_PAGE,
   REFERENCE_FIGURES,
-  FIGURES_VERIFIED,
 } from "../data/plex-calculator";
 import { RADAR_FAQ, RADAR_META, RADAR_PATHS } from "../data/plex-radar";
 import { getComparisonBySlug } from "../data/comparisons";
 import { buildComparisonSchemas } from "../data/comparisonSchema";
 import { getHubBreadcrumbLabel } from "../data/hubBreadcrumbs";
 
-const HOMEPAGE_DATE_MODIFIED = "2026-08-31";
 const HOMEPAGE_CITATIONS = [
   {
     name: "CMHC Rental Market Report data",
@@ -208,7 +207,6 @@ export function SchemaOrg() {
             "@type": "AdministrativeArea",
             name: "Montréal, Québec, Canada",
           },
-          dateModified: `${FIGURES_VERIFIED}-01`,
           about: (isEn
             ? [
                 "Montreal transfer duties (welcome tax)",
@@ -253,8 +251,6 @@ export function SchemaOrg() {
             url: ARTICLE_AUTHOR_URL,
           },
           publisher: { "@id": ORGANIZATION_SCHEMA_ID },
-          // Dated because every figure on the page is annually indexed.
-          dateModified: `${FIGURES_VERIFIED}-01`,
           about: REFERENCE_FIGURES.map((figure) => ({
             "@type": "Thing",
             name: figure.label[loc],
@@ -444,7 +440,6 @@ export function SchemaOrg() {
           name: isEn ? "Contact Gestion Velora" : "Contact Gestion Velora",
           inLanguage: isEn ? "en-CA" : "fr-CA",
           about: { "@id": ORGANIZATION_SCHEMA_ID },
-          dateModified: HOMEPAGE_DATE_MODIFIED,
         },
         buildBreadcrumb([
           { name: bcHome, url: `${base}/` },

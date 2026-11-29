@@ -1,4 +1,5 @@
 import { ARTICLE_AUTHOR_BIO } from "../data/author";
+import { formatContentDate, HOMEPAGE_DATE_MODIFIED } from "../data/pageDates";
 
 export const en = {
   // Hero
@@ -79,7 +80,7 @@ export const en = {
     citationCitq: "CITQ — tourist accommodation registration",
     verifiedBy: "Content reviewed by",
     authorRole: "founder of Gestion Velora",
-    updated: "Updated August 31, 2026",
+    updated: `Updated ${formatContentDate(HOMEPAGE_DATE_MODIFIED, "en")}`,
     trustLinksIntro: "Review our trust information:",
     contactLink: "contact",
     privacyLink: "privacy",

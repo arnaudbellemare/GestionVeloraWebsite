@@ -7,6 +7,7 @@ import { InternalLink } from "../components/InternalLink";
 import { ScrollReveal } from "../components/ScrollReveal";
 import { ARTICLE_AUTHOR_NAME } from "../config";
 import { ARTICLE_AUTHOR_BIO } from "../data/author";
+import { formatContentDate } from "../data/pageDates";
 import { useLocale } from "../context/LocaleContext";
 import { useGoToContact } from "../hooks/useGoToContact";
 import { getPostBySlug, getRelatedPosts, type BlogTable, type RichParagraph } from "../data/blog";
@@ -158,7 +159,12 @@ export function BlogPostPage() {
             <span className="px-3 py-1 rounded-full bg-black/5 dark:bg-white/10 text-black dark:text-white font-sans text-xs font-medium">
               {post.category}
             </span>
-            <span className="font-sans text-sm text-black/60 dark:text-white/70">{post.date}</span>
+            <span className="font-sans text-sm text-black/60 dark:text-white/70">
+              {locale === "en" ? "Published" : "Publié le"}{" "}
+              <time dateTime={post.datePublished}>{formatContentDate(post.datePublished, locale)}</time>
+              {" · "}{locale === "en" ? "Updated" : "Mis à jour le"}{" "}
+              <time dateTime={post.dateModified}>{formatContentDate(post.dateModified, locale)}</time>
+            </span>
           </div>
           <h1 className="font-sans font-medium text-4xl lg:text-5xl text-nd-display leading-[1.05] tracking-[-0.02em] mb-6">
             {post.title}

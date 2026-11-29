@@ -1,4 +1,9 @@
 {
+  "git": {
+    "deploymentEnabled": {
+      "codex/date-fixes": false
+    }
+  },
   "headers": [
     {
       "source": "/assets/:path*",

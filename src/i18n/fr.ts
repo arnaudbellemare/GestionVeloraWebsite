@@ -1,4 +1,5 @@
 import { ARTICLE_AUTHOR_BIO } from "../data/author";
+import { formatContentDate, HOMEPAGE_DATE_MODIFIED } from "../data/pageDates";
 
 export const fr = {
   // Hero
@@ -79,7 +80,7 @@ export const fr = {
     citationCitq: "CITQ — enregistrement des établissements d’hébergement touristique",
     verifiedBy: "Contenu vérifié par",
     authorRole: "fondateur de Gestion Velora",
-    updated: "Mis à jour le 31 août 2026",
+    updated: `Mis à jour le ${formatContentDate(HOMEPAGE_DATE_MODIFIED, "fr")}`,
     trustLinksIntro: "Vérifier notre transparence :",
     contactLink: "contact",
     privacyLink: "confidentialité",

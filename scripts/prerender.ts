@@ -24,6 +24,7 @@ import { join } from "path";
 // Import app data sources directly — same source of truth as the React app
 // ---------------------------------------------------------------------------
 import { blogPosts, type BlogPost, type BlogTable, type RichParagraph } from "../src/data/blog.js";
+import { buildPageModifiedDates, formatContentDate, HOMEPAGE_DATE_MODIFIED, TERMS_EFFECTIVE_DATE } from "../src/data/pageDates.js";
 import { getServiceArticles } from "../src/data/serviceArticles.js";
 import { getServiceGeoSummary } from "../src/data/serviceGeoSummary.js";
 import { getPricingContent, type PricingTier } from "../src/data/pricing.js";
@@ -60,7 +61,6 @@ import {
   CALCULATOR_PAGE,
   REFERENCE_PAGE,
   REFERENCE_FIGURES,
-  FIGURES_VERIFIED,
 } from "../src/data/plex-calculator.js";
 import { RADAR_FAQ, RADAR_META, RADAR_METRIC_DEFS, RADAR_PATHS } from "../src/data/plex-radar.js";
 
@@ -73,25 +73,7 @@ const INDEX_ROBOTS =
   "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 const ORG_ID = `${SITE_URL}/#organization`;
 const AUTHOR_NAME = ARTICLE_AUTHOR_NAME;
-const HOMEPAGE_DATE_MODIFIED = "2026-10-14";
-const TERMS_EFFECTIVE_DATE = "2026-08-30";
-const DEFAULT_SITEMAP_LAST_MODIFIED = "2026-08-20";
-const SITEMAP_LAST_MODIFIED_BY_PATH = new Map<string, string>([
-  ["/", HOMEPAGE_DATE_MODIFIED],
-  ["/en/", HOMEPAGE_DATE_MODIFIED],
-  ["/terms", TERMS_EFFECTIVE_DATE],
-  ["/en/terms", TERMS_EFFECTIVE_DATE],
-  ["/contact", HOMEPAGE_DATE_MODIFIED],
-  ["/en/contact", HOMEPAGE_DATE_MODIFIED],
-  ["/calculateur-rendement-plex-montreal", "2026-08-24"],
-  ["/en/montreal-plex-investment-calculator", "2026-08-24"],
-  ["/blog/augmentation-loyer-montreal-regles-calcul-tal", "2026-08-24"],
-  ["/en/blog/augmentation-loyer-montreal-regles-calcul-tal", "2026-08-24"],
-]);
-for (const post of blogPosts) {
-  SITEMAP_LAST_MODIFIED_BY_PATH.set(`/blog/${post.slug}`, post.dateModified);
-  SITEMAP_LAST_MODIFIED_BY_PATH.set(`/en/blog/${post.slug}`, post.dateModified);
-}
+const SITEMAP_LAST_MODIFIED_BY_PATH = buildPageModifiedDates(blogPosts, COMPARISON_PAGES);
 const HOMEPAGE_CITATIONS = [
   {
     url: "https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/data-tables/rental-market/rental-market-report-data-tables",
@@ -643,7 +625,7 @@ function hasMarkdownCopy(route: { includeInSitemap?: boolean; robots?: string; p
 }
 
 function buildMarkdownCopy(route: { path: string; title: string; description: string; locale: "fr" | "en"; prerenderMainInner?: string }, canonical: string): string {
-  // Only a known date: the sitemap's DEFAULT_SITEMAP_LAST_MODIFIED is a fallback, not a fact.
+  // Markdown and both sitemap generators share the same verified page dates.
   const lastmod = SITEMAP_LAST_MODIFIED_BY_PATH.get(route.path);
   const body = htmlToMarkdown(route.prerenderMainInner ?? "", SITE_URL);
   return `---
@@ -1142,6 +1124,7 @@ ${loc.faq.map((item) => `    <dt>${escapeHtml(item.q)}</dt>\n    <dd>${escapeHtm
   return `<main lang="${lang}">
   <h1>${escapeHtml(loc.title)}</h1>
 ${byline}
+  <p>${isEn ? "Published" : "Publié le"} <time datetime="${post.datePublished}">${formatContentDate(post.datePublished, locale)}</time>. ${isEn ? "Updated" : "Mis à jour le"} <time datetime="${post.dateModified}">${formatContentDate(post.dateModified, locale)}</time>.</p>
   <figure>
     <img src="${escapeHtml(absoluteSiteUrl(post.image))}" alt="${escapeHtml(loc.title)}" width="1200" height="900" loading="eager" />
   </figure>
@@ -1192,8 +1175,8 @@ function buildHomepageMainHtml(locale: "fr" | "en"): string {
     (source) => `    <li><cite><a href="${source.url}" rel="noopener external">${escapeHtml(source[locale])}</a></cite></li>`,
   ).join("\n");
   const byline = locale === "fr"
-    ? `Rédigé par <a rel="author" href="/about"><strong>${AUTHOR_NAME}</strong></a>. ${escapeHtml(ARTICLE_AUTHOR_BIO.fr)} Mis à jour le <time datetime="${HOMEPAGE_DATE_MODIFIED}">31 août 2026</time>.`
-    : `Written by <a rel="author" href="/en/about"><strong>${AUTHOR_NAME}</strong></a>. ${escapeHtml(ARTICLE_AUTHOR_BIO.en)} Updated <time datetime="${HOMEPAGE_DATE_MODIFIED}">August 31, 2026</time>.`;
+    ? `Rédigé par <a rel="author" href="/about"><strong>${AUTHOR_NAME}</strong></a>. ${escapeHtml(ARTICLE_AUTHOR_BIO.fr)} Mis à jour le <time datetime="${HOMEPAGE_DATE_MODIFIED}">${formatContentDate(HOMEPAGE_DATE_MODIFIED, locale)}</time>.`
+    : `Written by <a rel="author" href="/en/about"><strong>${AUTHOR_NAME}</strong></a>. ${escapeHtml(ARTICLE_AUTHOR_BIO.en)} Updated <time datetime="${HOMEPAGE_DATE_MODIFIED}">${formatContentDate(HOMEPAGE_DATE_MODIFIED, locale)}</time>.`;
   const trustTitle = locale === "fr"
     ? "Comment vérifier notre expertise ou nous contacter ?"
     : "How can you verify our expertise or contact us?";
@@ -1961,7 +1944,6 @@ function buildPlexCalculatorSchemas(loc: "fr" | "en"): object[] {
       featureList: p.sections.map((s) => s.heading),
       publisher: { "@id": ORG_ID },
       areaServed: { "@type": "AdministrativeArea", name: "Montréal, Québec, Canada" },
-      dateModified: `${FIGURES_VERIFIED}-01`,
       about: (loc === "en"
         ? [
             "Montreal transfer duties (welcome tax)",
@@ -2014,7 +1996,6 @@ function buildPlexGuideSchemas(loc: "fr" | "en"): object[] {
         worksFor: { "@id": ORG_ID },
       },
       publisher: { "@id": ORG_ID },
-      dateModified: `${FIGURES_VERIFIED}-01`,
       citation: REFERENCE_FIGURES.map((f) => ({
         "@type": "CreativeWork",
         name: f.source,
@@ -2487,7 +2468,6 @@ function buildRoutes(): RouteConfig[] {
       name: "Contact Gestion Velora",
       inLanguage: "fr-CA",
       about: { "@id": ORG_ID },
-      dateModified: HOMEPAGE_DATE_MODIFIED,
     },
   });
   routes.push({
@@ -2507,7 +2487,6 @@ function buildRoutes(): RouteConfig[] {
       name: "Contact Gestion Velora",
       inLanguage: "en-CA",
       about: { "@id": ORG_ID },
-      dateModified: HOMEPAGE_DATE_MODIFIED,
     },
   });
 
@@ -2628,6 +2607,7 @@ function buildSitemap(routes: RouteConfig[]): void {
       .map((path) => `    <image:image><image:loc>${escapeHtml(absoluteSiteUrl(path))}</image:loc></image:image>\n`)
       .join("");
 
+    const lastmod = SITEMAP_LAST_MODIFIED_BY_PATH.get(route.path);
     entries.push(
       `  <url>\n` +
       `    <loc>${loc}</loc>\n` +
@@ -2635,7 +2615,7 @@ function buildSitemap(routes: RouteConfig[]): void {
       `    <xhtml:link rel="alternate" hreflang="en-CA" href="${enHref}" />\n` +
       `    <xhtml:link rel="alternate" hreflang="x-default" href="${frHref}" />\n` +
       imageEntries +
-      `    <lastmod>${SITEMAP_LAST_MODIFIED_BY_PATH.get(route.path) ?? DEFAULT_SITEMAP_LAST_MODIFIED}</lastmod>\n` +
+      (lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : "") +
       `    <changefreq>${changefreq(route.path)}</changefreq>\n` +
       `    <priority>${priority(route.path)}</priority>\n` +
       `  </url>`

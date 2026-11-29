@@ -16,21 +16,10 @@ import { COMPARISON_PAGES } from "../src/data/comparisons.js";
 import { CITIES, LOCATION_SERVICES } from "../src/data/locations.js";
 import { isPriorityLocationSlug } from "../src/data/locationPriority.js";
 import { TRUST_PAGE_PATHS_FR } from "../src/data/trust-pages.js";
+import { buildPageModifiedDates } from "../src/data/pageDates.js";
 
 const SITE_URL = "https://www.gestionvelora.com";
-const DEFAULT_LAST_MODIFIED = "2026-08-20";
-const LAST_MODIFIED_BY_PATH = new Map<string, string>([
-  ["/", "2026-08-31"],
-  ["/en/", "2026-08-31"],
-  ["/terms", "2026-08-30"],
-  ["/en/terms", "2026-08-30"],
-  ["/contact", "2026-08-31"],
-  ["/en/contact", "2026-08-31"],
-  ["/calculateur-rendement-plex-montreal", "2026-08-24"],
-  ["/en/montreal-plex-investment-calculator", "2026-08-24"],
-  ["/blog/augmentation-loyer-montreal-regles-calcul-tal", "2026-08-24"],
-  ["/en/blog/augmentation-loyer-montreal-regles-calcul-tal", "2026-08-24"],
-]);
+const LAST_MODIFIED_BY_PATH = buildPageModifiedDates(blogPosts, COMPARISON_PAGES);
 const SERVICE_SLUGS = ["syndicat-copropriete", "airbnb", "location", "gestion-condo"];
 const HOMEPAGE_IMAGE_PATHS = [
   "/logo-80.webp",
@@ -151,6 +140,7 @@ function main() {
       .map((path) => `    <image:image><image:loc>${SITE_URL}${path}</image:loc></image:image>\n`)
       .join("");
 
+    const lastmod = LAST_MODIFIED_BY_PATH.get(route.path);
     entries.push(
       `  <url>\n` +
         `    <loc>${loc}</loc>\n` +
@@ -158,7 +148,7 @@ function main() {
         `    <xhtml:link rel="alternate" hreflang="en-CA" href="${enHref}" />\n` +
         `    <xhtml:link rel="alternate" hreflang="x-default" href="${frHref}" />\n` +
         imageEntries +
-        `    <lastmod>${LAST_MODIFIED_BY_PATH.get(route.path) ?? DEFAULT_LAST_MODIFIED}</lastmod>\n` +
+        (lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : "") +
         `    <changefreq>${changefreq(route.path)}</changefreq>\n` +
         `    <priority>${priority(route.path)}</priority>\n` +
         `  </url>`

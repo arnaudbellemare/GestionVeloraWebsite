@@ -146,7 +146,7 @@ export const COMPARISON_PAGES: ComparisonPageData[] = [
   {
     slug: "gestionnaire-vs-autogestion-condo",
     datePublished: "2026-07-03",
-    dateModified: "2026-11-04",
+    dateModified: "2026-11-25",
     factsCheckedOn: "2026-11-04",
     methodEn:
       "Gestion Velora's fee basis and 6-unit minimum were read from its own pricing page on the date shown. The self-management side describes board obligations under the Civil Code of Québec and is not a test of any other firm.",
@@ -877,7 +877,7 @@ export const COMPARISON_PAGES: ComparisonPageData[] = [
   {
     slug: "meilleures-alternatives-gestion-immobiliere-montreal",
     datePublished: "2026-07-03",
-    dateModified: "2026-10-14",
+    dateModified: "2026-11-25",
     factsCheckedOn: "2026-10-14",
     methodEn:
       "Gestion Velora's fee basis and scope were read from its own pricing and methodology pages on the date shown. Each other firm's description restates only what that firm's own website published on the same date; the pages are linked below. Gestion Velora has not tested their services, and nothing here is an assessment of quality. Confirm scope, exclusions and pricing with each firm before signing.",
