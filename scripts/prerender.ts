@@ -26,6 +26,7 @@ import { join } from "path";
 import { blogPosts, type BlogPost, type BlogTable, type RichParagraph } from "../src/data/blog.js";
 import { buildPageModifiedDates, formatContentDate, HOMEPAGE_DATE_MODIFIED, TERMS_EFFECTIVE_DATE } from "../src/data/pageDates.js";
 import { getServiceArticles } from "../src/data/serviceArticles.js";
+import { HOMEPAGE_STATS } from "../src/data/homepage.js";
 import { getServiceGeoSummary } from "../src/data/serviceGeoSummary.js";
 import { getPricingContent, type PricingTier } from "../src/data/pricing.js";
 import { SERVICE_SLUGS, type ServiceSlug } from "../src/data/services.js";
@@ -1138,14 +1139,11 @@ ${studyHtml}
 function buildHomepageMainHtml(locale: "fr" | "en"): string {
   const lang = locale === "fr" ? "fr-CA" : "en-CA";
   const t = locale === "fr" ? frRaw : enRaw;
-  const h1 =
-    locale === "fr"
-      ? "Gestionnaire de syndicats de copropriété à Montréal"
-      : "Condo syndicate management in Montreal";
-  const lead =
-    locale === "fr"
-      ? "Gestion Velora est une firme spécialisée en gestion de syndicats de copropriété dans le Grand Montréal : assemblées, fonds de prévoyance, conformité Loi 16, fournisseurs et rapports financiers. Elle offre aussi la gestion locative longue durée et la gestion Airbnb."
-      : "Gestion Velora specialises in managing condo syndicates across Greater Montreal: general meetings, reserve funds, Bill 16 compliance, vendors, and financial reporting. It also offers long-term rental and Airbnb management.";
+  const h1 = [t.hero.eyebrow, t.hero.line1, t.hero.line2].join(" ");
+  const lead = t.hero.subtitle;
+  const statItems = HOMEPAGE_STATS.map(
+    (stat) => `    <div><dt>${escapeHtml(t.stats[stat.key])}</dt><dd>${escapeHtml(stat.value)}</dd></div>`,
+  ).join("\n");
   const svcTitle = locale === "fr"
     ? "Quels services de gestion immobilière offrons-nous à Montréal ?"
     : "Which property management services do we provide in Montreal?";
@@ -1205,6 +1203,13 @@ function buildHomepageMainHtml(locale: "fr" | "en"): string {
   <h1>${escapeHtml(h1)}</h1>
   <p>${escapeHtml(lead)}</p>
   <p class="byline">${byline}</p>
+  <section id="proof-stats">
+  <h2>${escapeHtml(t.stats.answerHeading)}</h2>
+  <p><strong>${escapeHtml(t.stats.answerLead)}</strong> ${escapeHtml(t.stats.answerBody)}</p>
+  <dl>
+${statItems}
+  </dl>
+  </section>
   <h2>${escapeHtml(svcTitle)}</h2>
   <ul>
 ${svcUl}

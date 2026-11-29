@@ -60,3 +60,9 @@ Après une modification substantielle, mettre à jour la date du contenu concern
 avec sa preuve éditoriale ou son commit. Une correction de métadonnées seule ne
 justifie pas de rafraîchir toutes les dates. Vérification locale :
 `npm run build`, `npm run sitemap`, puis `npm run test:dates`.
+
+## Parité de la page d'accueil
+
+Après `npm run build`, `npm run test:homepage` compare le titre, la FAQ et les
+chiffres FR/EN du HTML généré aux composants React. Ce contrôle fait aussi partie
+de `npm run seo:verify`. Les chiffres publiés sont dans `src/data/homepage.ts`.

@@ -9,13 +9,8 @@ interface CountUpProps {
 export function CountUp({ value, duration = 1.5, className = "" }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const [isInView, setIsInView] = useState(false);
-  const [displayValue, setDisplayValue] = useState("0");
-  const [suffix, setSuffix] = useState("");
-  const hasAnimated = useRef(false);
+  const [displayValue, setDisplayValue] = useState(value);
 
-  // Native IntersectionObserver instead of framer-motion's useInView so the
-  // (early-rendering) StatsSection doesn't drag the whole motion chunk into
-  // the first-load critical path.
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
@@ -39,31 +34,29 @@ export function CountUp({ value, duration = 1.5, className = "" }: CountUpProps)
   }, []);
 
   useEffect(() => {
-    if (!isInView || hasAnimated.current) return;
-
+    if (!isInView) return;
+    setDisplayValue(value);
     const match = value.match(/^(\d+)(.*)$/);
-    const target = match ? parseInt(match[1], 10) : 0;
-    const endSuffix = match ? match[2] : "";
-    setSuffix(endSuffix);
+    if (!match || duration <= 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    hasAnimated.current = true;
+    const target = Number(match[1]);
+    const suffix = match[2];
     const startTime = performance.now();
-
+    let frameId: number;
     const update = (now: number) => {
-      const elapsed = (now - startTime) / 1000;
-      const progress = Math.min(elapsed / duration, 1);
+      const progress = Math.min((now - startTime) / (duration * 1000), 1);
       const eased = 1 - Math.pow(1 - progress, 3);
-      const current = Math.round(target * eased);
-      setDisplayValue(String(current));
-      if (progress < 1) requestAnimationFrame(update);
+      setDisplayValue(`${Math.round(target * eased)}${suffix}`);
+      if (progress < 1) frameId = requestAnimationFrame(update);
     };
-
-    requestAnimationFrame(update);
+    frameId = requestAnimationFrame(update);
+    return () => cancelAnimationFrame(frameId);
   }, [isInView, value, duration]);
 
   return (
     <span ref={ref} className={className}>
-      {displayValue}{suffix}
+      <span className="sr-only">{value}</span>
+      <span aria-hidden="true">{isInView ? displayValue : value}</span>
     </span>
   );
 }

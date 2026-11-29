@@ -120,9 +120,9 @@ function ViewportSection({ children, minHeight, rootMargin = "240px 0px" }: View
 function DeferredHomeSections() {
   return (
     <>
-      <ViewportSection minHeight={360} rootMargin="400px 0px">
+      <Suspense fallback={null}>
         <StatsSection />
-      </ViewportSection>
+      </Suspense>
       <ViewportSection minHeight={820}>
         <WhoWeAreSection />
       </ViewportSection>
@@ -159,9 +159,9 @@ function DeferredHomeSections() {
       <ViewportSection minHeight={700}>
         <LeadCaptureSection variant="homepage" />
       </ViewportSection>
-      <ViewportSection minHeight={760}>
+      <Suspense fallback={null}>
         <FAQSection />
-      </ViewportSection>
+      </Suspense>
       <ViewportSection minHeight={760}>
         <ContactSection />
       </ViewportSection>

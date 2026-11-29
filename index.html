@@ -392,7 +392,19 @@
     }
     </script>
     <noscript>
-      <style>#root { visibility: visible !important; }</style>
+      <style>
+        #root { visibility: visible !important; }
+        #root[data-gv-boot="ready"] > main,
+        #root[data-gv-boot="ready"] > .gv-prerender-only {
+          position: static;
+          width: auto;
+          height: auto;
+          overflow: visible;
+          clip-path: none;
+          white-space: normal;
+        }
+        #gv-first-paint { display: none; }
+      </style>
     </noscript>
   </head>
   <body style="background:#000000">

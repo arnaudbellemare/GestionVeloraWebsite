@@ -2,15 +2,8 @@ import { useTranslation } from "react-i18next";
 import { InternalLink } from "./InternalLink";
 import { ScrollReveal } from "./ScrollReveal";
 import { CountUp } from "./CountUp";
+import { HOMEPAGE_STATS } from "../data/homepage";
 import { useGoToContact } from "../hooks/useGoToContact";
-
-const statKeys = [
-  { value: "200+", key: "units" },
-  { value: "10+", key: "buildings" },
-  { value: "98%", key: "occupancy" },
-  { value: "24/7", key: "response" },
-  { value: "100%", key: "transparency" },
-] as const;
 
 export function StatsSection() {
   const { t } = useTranslation();
@@ -39,7 +32,7 @@ export function StatsSection() {
         </div>
 
         <div className="grid grid-cols-2 gap-x-4 gap-y-0 sm:gap-8 lg:grid-cols-5 lg:gap-x-0 lg:gap-y-0 divide-y lg:divide-y-0 lg:divide-x divide-nd-border">
-          {statKeys.map((stat, i) => (
+          {HOMEPAGE_STATS.map((stat, i) => (
             <ScrollReveal key={stat.key} delay={i * 0.08}>
               <div className="py-6 sm:py-8 lg:py-0 lg:px-6 xl:px-8 first:lg:pl-0 last:lg:pr-0 text-center min-w-0 max-lg:last:col-span-2">
                 <p
