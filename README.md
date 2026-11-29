@@ -74,3 +74,22 @@ page du syndicat. Les montants par taille sont des exemples calculés, pas une
 grille de prix par tranche. Les prix manquants restent signalés. Après le build,
 `npm run test:pricing` vérifie les tableaux FR/EN, leurs calculs et la parité HTML,
 React et Markdown. Le contrôle est inclus dans `npm run seo:verify`.
+
+## Références juridiques en copropriété
+
+Revue du 29 novembre 2026 : le registre et sa consultation relèvent des articles
+1070 et 1070.1 du Code civil; le carnet de l’article 1070.2; le fonds de prévoyance
+et son étude de l’article 1071. Les Lois 16 (2019) et 31 (2024) et le règlement
+entré en vigueur le 14 août 2025 encadrent le carnet et l’étude. La Loi 141
+(2018) concerne notamment l’assurance et le fonds d’auto assurance (art. 1071.1
+et 1073); son article 638 a aussi ajouté la description des parties privatives
+au registre. Ne pas remplacer systématiquement « 141 » par « 16 ».
+
+Les neuf articles corrigés citent les sources officielles :
+[Code civil, livre IV](https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/CodificationsAdministratives/CCQ_LIVRE_IV.pdf),
+[règles de gestion des copropriétés](https://www.quebec.ca/habitation-territoire/achat-vente/condos-coproprietes/mesures-coproprietes),
+et, dans le guide Loi 141, [loi sanctionnée en 2018](https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/fr/2018/2018C23F.PDF).
+Le guide PDF a été contrôlé : il cite déjà le Code civil et ne contient pas
+d’attribution à la Loi 141. Après le build, `npm run test:law-citations` contrôle
+les citations FR/EN et les sorties HTML/JSON-LD/Markdown; il fait aussi partie
+de `npm run seo:verify`.

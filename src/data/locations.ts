@@ -39,9 +39,9 @@ export const CITIES: City[] = [
     nameEn: "Montreal",
     region: "Île de Montréal",
     localLeadFr:
-      "Marché dense en copropriétés : conformité provinciale (Loi 141, Loi 16), rôle des arrondissements pour certains règlements locaux, et coordination des fournisseurs sur un parc immobilier hétérogène.",
+      "Marché dense en copropriétés : obligations provinciales (assurances : Loi 141; carnet et étude du fonds : Lois 16 et 31), rôle des arrondissements pour certains règlements locaux, et coordination des fournisseurs sur un parc immobilier hétérogène.",
     localLeadEn:
-      "Dense condo market: provincial compliance (Loi 141, Bill 16), borough-level rules where applicable, and vendor coordination across heterogeneous building stock.",
+      "Dense condo market: provincial duties (insurance: Law 141; maintenance log and reserve fund study: Laws 16 and 31), borough-level rules where applicable, and vendor coordination across heterogeneous building stock.",
   },
   {
     slug: "laval",
@@ -179,13 +179,13 @@ export const LOCATION_SERVICES: LocationService[] = [
     titleTmplFr: "Gestion de copropriété à {city}",
     titleTmplEn: "Condo management in {city}",
     descFr:
-      "Gestion Velora, firme de gestion de copropriété à {city}, assure une gestion complète et humaine de votre syndicat de copropriétaires : gestion administrative et financière, assemblée générale annuelle (AGA), budget annuel, charges communes, fonds de prévoyance, registre de copropriété, entretien des parties communes, conformité Loi 141 et accompagnement d'urgence 24/7.",
+      "Gestion Velora, firme de gestion de copropriété à {city}, assure une gestion complète et humaine de votre syndicat de copropriétaires : gestion administrative et financière, assemblée générale annuelle (AGA), budget annuel, charges communes, fonds de prévoyance, registre de copropriété, entretien des parties communes, suivi des obligations du Code civil du Québec et accompagnement d'urgence 24/7.",
     descEn:
-      "Gestion Velora, a condo management firm serving {city}, provides complete and human-centered condo board administration: financial and administrative operations, annual general meeting (AGM), annual budget, common fees, reserve fund, condo register, common-area maintenance, Loi 141 compliance, and 24/7 emergency support.",
+      "Gestion Velora, a condo management firm serving {city}, provides complete and human-centered condo board administration: financial and administrative operations, annual general meeting (AGM), annual budget, common fees, reserve fund, condo register, common-area maintenance, Civil Code of Québec obligations, and 24/7 emergency support.",
     metaDescFr:
-      "Gestion de copropriété à {city} pour syndicats : budget, AGA, fonds de prévoyance, registre, entretien et conformité Loi 141.",
+      "Gestion de copropriété à {city} : budget, AGA, fonds de prévoyance, registre et suivi des obligations du Code civil.",
     metaDescEn:
-      "Condo management in {city} for boards: budgets, AGMs, reserve funds, maintenance, condo register, and Loi 141 compliance.",
+      "Condo management in {city}: budgets, AGMs, reserves, register, maintenance and Civil Code of Québec obligations.",
     keywordFr: "gestion de copropriété {city}",
     keywordEn: "condo management {city}",
   },
@@ -239,9 +239,9 @@ export const LOCATION_SERVICES: LocationService[] = [
     titleTmplFr: "Conformité Loi 16 à {city}",
     titleTmplEn: "Bill 16 compliance in {city}",
     descFr:
-      "Gestion Velora accompagne les syndicats de copropriété à {city} dans leur mise en conformité avec la Loi 16 : réalisation du carnet d'entretien, étude du fonds de prévoyance, registre de copropriété, attestation lors de vente d'unité et respect des délais réglementaires prévus jusqu'en 2027.",
+      "Gestion Velora accompagne les syndicats de copropriété à {city} dans leur mise en conformité avec la Loi 16 : réalisation du carnet d'entretien, étude du fonds de prévoyance, registre de copropriété, attestation lors de vente d'unité et planification du premier carnet et de la première étude dans le délai transitoire de trois ans et un jour à compter du 14 août 2025 pour les syndicats existants.",
     descEn:
-      "Gestion Velora helps condo boards in {city} achieve full Bill 16 compliance: building maintenance logbook, reserve fund study, condo register, unit sale attestation, and adherence to all regulatory deadlines through 2027.",
+      "Gestion Velora helps condo boards in {city} achieve full Bill 16 compliance: building maintenance logbook, reserve fund study, condo register, unit sale attestation, and planning for existing syndicates to obtain their first log and study within the three-year-and-one-day transition period from August 14, 2025.",
     metaDescFr:
       "Conformité Loi 16 à {city} : carnet d'entretien, fonds de prévoyance, registre de copropriété et échéances réglementaires.",
     metaDescEn:
@@ -336,19 +336,19 @@ export const LOCATION_FEATURES: Record<string, { fr: string[]; en: string[] }> =
   "syndicat-copropriete": {
     fr: [
       "Administration et convocation des assemblées générales",
-      "Gestion du fonds de prévoyance conformément à la Loi 16 (étude du fonds aux 5 ans)",
+      "Suivi du fonds de prévoyance (C.c.Q., art. 1071) et coordination de l’étude aux 5 ans après la première étude",
       "Suivi des travaux majeurs et appels d'offres",
       "Rapports financiers trimestriels",
       "Communication avec les copropriétaires 24/7",
-      "Conformité légale et réglementaire (RLRQ c. C-6.1)",
+      "Suivi des obligations du Code civil du Québec (CCQ-1991)",
     ],
     en: [
       "Administration and convening of general assemblies",
-      "Reserve fund management under Bill 16 (reserve fund study every 5 years)",
+      "Reserve fund follow-up (Civil Code, art. 1071) and study coordination every 5 years after the first study",
       "Major work follow-up and tendering",
       "Quarterly financial reports",
       "24/7 owner communication",
-      "Legal and regulatory compliance (RLRQ c. C-6.1)",
+      "Civil Code of Québec obligations (CCQ-1991)",
     ],
   },
   "gestion-locative": {
@@ -393,7 +393,7 @@ export const LOCATION_FEATURES: Record<string, { fr: string[]; en: string[] }> =
       "Coordination de l'étude du fonds de prévoyance",
       "Mise en place et gestion du registre de copropriété",
       "Attestation de conformité lors des transactions immobilières",
-      "Calendrier de mise en conformité jusqu'aux échéances de 2027",
+      "Calendrier tenant compte du délai transitoire de trois ans et un jour depuis le 14 août 2025 pour les syndicats existants",
       "Accompagnement en cas d'inspection ou de litige de conformité",
     ],
     en: [
@@ -401,7 +401,7 @@ export const LOCATION_FEATURES: Record<string, { fr: string[]; en: string[] }> =
       "Reserve fund study coordination",
       "Condo register setup and administration",
       "Compliance attestation for property transactions",
-      "Compliance calendar through 2027 regulatory deadlines",
+      "Calendar reflecting the three-year-and-one-day transition from August 14, 2025 for existing syndicates",
       "Support for compliance inspections and disputes",
     ],
   },

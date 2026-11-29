@@ -21,9 +21,9 @@ import { buildLocationPageSchema } from "../data/locationSchema";
 const SERVICE_DEFINITION: Record<string, { fr: (cityFr: string) => string; en: (cityEn: string) => string }> = {
   "syndicat-copropriete": {
     fr: (cityFr) =>
-      `Au Québec, le syndicat de copropriété pour un immeuble à ${cityFr} est l’organe qui administre le condominium au nom des copropriétaires, selon la Loi sur la copropriété des immeubles (RLRQ, c. C-6.1). La gestion professionnelle du syndicat couvre budgets, assemblées générales, fonds de prévoyance et entretien documenté des parties communes.`,
+      `Au Québec, le syndicat de copropriété pour un immeuble à ${cityFr} est l’organe qui administre le condominium au nom des copropriétaires, selon le Code civil du Québec (CCQ-1991, art. 1038 à 1109). La gestion professionnelle du syndicat couvre budgets, assemblées générales, fonds de prévoyance et entretien documenté des parties communes.`,
     en: (cityEn) =>
-      `In Quebec, the condo board (“syndicat”) for a building in ${cityEn} is the legal entity that administers the condominium on behalf of owners under the Act respecting the co-ownership of buildings (CQLR c. C-6.1). Professional board administration covers budgets, annual general meetings, reserve funding, and documented upkeep of common elements.`,
+      `In Quebec, the condo board (“syndicat”) for a building in ${cityEn} is the legal entity that administers the condominium on behalf of owners under the Civil Code of Québec (CCQ-1991, arts. 1038–1109). Professional board administration covers budgets, annual general meetings, reserve funding, and documented upkeep of common elements.`,
   },
   "gestion-locative": {
     fr: (cityFr) =>
@@ -229,8 +229,8 @@ export function LocationPage() {
     : "";
 
   const attributedStatsParagraph = isEn
-    ? "Regulatory basis (co-ownership): CQLR c. C-6.1; Bill 16 (2019) adds maintenance logbooks, the condo register, and reserve-related obligations with Quebec-published compliance milestones through 2027—see official provincial notices for dates. Rental-market context: CMHC rental-market data and Statistics Canada housing indicators are public benchmarks; they do not replace your syndicate’s financial statements or engineer reserve studies."
-    : "Références légales (copropriété) : RLRQ, c. C-6.1 ; Loi 16 (2019) pour carnet d’entretien, registre de copropriété et obligations reliées au fonds de prévoyance, avec échéances publiées jusqu’en 2027 par le gouvernement du Québec. Contexte locatif : les portraits du marché locatif de la SCHL et les indicateurs habitation de Statistique Canada sont des sources publiques ; ils ne remplacent ni vos états financiers ni vos études de fonds.";
+    ? "Regulatory basis (co-ownership): Civil Code of Québec, arts. 1070–1070.1 (register), 1070.2 (maintenance log) and 1071 (reserve fund). The regulation following Laws 16 (2019) and 31 (2024) took effect August 14, 2025; existing syndicates have three years and one day to obtain their first log and study. Rental-market context: CMHC rental-market data and Statistics Canada housing indicators are public benchmarks; they do not replace your syndicate’s financial statements or engineer reserve studies."
+    : "Références légales (copropriété) : Code civil du Québec, art. 1070–1070.1 (registre), 1070.2 (carnet) et 1071 (fonds de prévoyance). Le règlement découlant des Lois 16 (2019) et 31 (2024) est entré en vigueur le 14 août 2025; les syndicats existants ont trois ans et un jour pour obtenir leur premier carnet et leur première étude. Contexte locatif : les portraits du marché locatif de la SCHL et les indicateurs habitation de Statistique Canada sont des sources publiques ; ils ne remplacent ni vos états financiers ni vos études de fonds.";
 
   const crossLinks = otherServices.slice(0, 2);
   const nearbyForIntro = nearbyCities[0];

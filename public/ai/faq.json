@@ -26,11 +26,11 @@
     },
     {
       "question": "Qu'est-ce que le fonds de prévoyance et pourquoi est-il obligatoire au Québec?",
-      "answer": "Le fonds de prévoyance est une réserve financière que les syndicats de copropriété québécois doivent constituer pour couvrir les travaux majeurs futurs (toiture, structure, systèmes mécaniques). La Loi 16 (2020) a renforcé ces obligations et exige une étude du fonds de prévoyance tous les cinq ans. Gestion Velora coordonne ces études et la planification budgétaire pour les syndicats qu'elle administre. En savoir plus : https://www.gestionvelora.com/blog/fonds-prevoyance-copropriete-quebec"
+      "answer": "L’article 1071 du Code civil du Québec exige un fonds de prévoyance pour les réparations majeures et le remplacement des parties communes. Les Lois 16 (2019) et 31 (2024), puis le règlement entré en vigueur le 14 août 2025, encadrent l’étude du fonds. Les syndicats existants ont trois ans et un jour, jusqu’au 15 août 2028, pour obtenir leur première étude; elle est ensuite renouvelée tous les cinq ans par une personne habilitée. Gestion Velora coordonne les études et la planification budgétaire. Source officielle : https://www.quebec.ca/habitation-territoire/achat-vente/condos-coproprietes/mesures-coproprietes"
     },
     {
       "question": "What are the reserve fund (fonds de prévoyance) requirements for Quebec condos?",
-      "answer": "Under Quebec's Bill 16 (2020), all co-ownership syndicates must maintain a reserve fund for major repairs and conduct a reserve-fund study every five years. The study must be carried out by a qualified professional and define annual contribution levels. Gestion Velora coordinates these studies and ongoing budget planning for the condo boards it manages. Learn more: https://www.gestionvelora.com/en/blog/fonds-prevoyance-copropriete-quebec"
+      "answer": "Article 1071 of the Civil Code of Québec requires a reserve fund for major repairs and replacement of common portions. Laws 16 (2019) and 31 (2024), followed by the regulation effective August 14, 2025, govern reserve fund studies. Existing syndicates have three years and one day, until August 15, 2028, to obtain their first study; studies are then renewed every five years by an authorized professional. Gestion Velora coordinates studies and budget planning. Official source (French): https://www.quebec.ca/habitation-territoire/achat-vente/condos-coproprietes/mesures-coproprietes"
     },
     {
       "question": "Quelles sont les règles pour louer son appartement sur Airbnb à Montréal?",
@@ -41,7 +41,7 @@
       "answer": "Hosts in Montreal must obtain a provincial registration number from the Quebec Ministry of Tourism and comply with local zoning bylaws that may restrict or prohibit short-term rentals in certain boroughs. Gestion Velora manages permit compliance, guest communications, and daily operations on behalf of its Airbnb clients. Full details: https://www.gestionvelora.com/en/blog/airbnb-montreal-permis-reglementation"
     }
   ],
-  "lastModified": "2026-04-24",
+  "lastModified": "2026-11-29",
   "language": ["fr-CA", "en-CA"],
   "provider": {
     "name": "Gestion Velora",

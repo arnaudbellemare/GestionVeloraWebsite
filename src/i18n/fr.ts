@@ -571,7 +571,7 @@ export const fr = {
             "Convocation et tenue de l'assemblée générale annuelle (AGA)",
             "Rédaction des procès-verbaux et tenue du registre de copropriété",
             "Suivi des décisions du conseil d'administration",
-            "Conformité du syndicat de copropriété à la Loi 141 et à la déclaration",
+            "Conformité du syndicat au Code civil du Québec et à la déclaration de copropriété",
           ],
           detailItems: [
             "Calendrier annuel des obligations (AGA, budget, assurances, contrats) partagé avec le CA.",
@@ -657,7 +657,7 @@ export const fr = {
         },
         {
           q: "À quelle fréquence l'étude de réserve doit-elle être révisée ?",
-          a: "Les bonnes pratiques recommandent une mise à jour périodique (souvent aux trois ou cinq ans selon l'immeuble) pour aligner le fonds de prévoyance sur les coûts réels de remplacement.",
+          a: "L’étude du fonds de prévoyance (C.c.Q., art. 1071) doit être obtenue tous les cinq ans selon le règlement entré en vigueur le 14 août 2025. Pour la première étude, les syndicats existants disposent d’un délai transitoire de trois ans et un jour, jusqu’au 15 août 2028. Ce cycle est distinct de la mise à jour annuelle du carnet d’entretien.",
         },
         {
           q: "Les copropriétaires peuvent-ils consulter les procès-verbaux et le budget ?",
@@ -669,7 +669,7 @@ export const fr = {
         },
         {
           q: "Quelles sont les obligations d'un syndicat de copropriété au Québec ?",
-          a: "Un syndicat de copropriété doit tenir une assemblée générale annuelle (AGA), adopter un budget, percevoir les charges communes, maintenir un fonds de prévoyance, tenir le registre de copropriété à jour et se conformer à la Loi 141 sur la copropriété divise. Un gestionnaire externe peut prendre en charge l'ensemble de ces obligations pour le conseil d'administration.",
+          a: "Le Code civil du Québec encadre les obligations du syndicat : assemblée annuelle, budget, charges communes et fonds de prévoyance (art. 1071–1072), registre et accès aux documents (art. 1070–1070.1), carnet d’entretien (art. 1070.2), assurances et fonds d’auto assurance (art. 1071.1 et 1073). La Loi 141 a notamment réformé les assurances; la Loi 16 et la Loi 31 encadrent le carnet et l’étude du fonds. Le gestionnaire accompagne le conseil, qui conserve ses responsabilités.",
         },
         {
           q: "Quelle est la différence entre une firme de gestion de copropriété et l'autogestion ?",
@@ -677,7 +677,7 @@ export const fr = {
         },
         {
           q: "Que doit contenir le registre de copropriété ?",
-          a: "Le registre de copropriété doit inclure la déclaration de copropriété, le règlement d'immeuble, les procès-verbaux des assemblées générales et des réunions du CA, les états financiers, les contrats en cours et les rapports d'inspection. La Loi 141 impose sa tenue rigoureuse et son accessibilité aux copropriétaires.",
+          a: "L’article 1070 du Code civil du Québec prévoit notamment la déclaration de copropriété, le règlement d’immeuble, les procès-verbaux, les résolutions écrites, les états financiers, les contrats, les plans, le carnet d’entretien, l’étude du fonds de prévoyance et la description des parties privatives. L’article 1070.1 encadre la consultation à des heures raisonnables, en présence d’un administrateur ou d’une personne désignée, et les copies moyennant des frais raisonnables. Le syndicat doit respecter les règles applicables aux renseignements personnels.",
         },
       ],
     },
@@ -869,11 +869,11 @@ export const fr = {
     "gestion-condo": {
       title: "Gestion de condo à Montréal",
       subtitle: "Gestionnaire de copropriété pour syndicats de copropriété et propriétaires de condo à Montréal",
-      metaTitle: "Gestion de condo Montréal — budget et Loi 141 | Gestion Velora",
+      metaTitle: "Gestion de condo Montréal — budget et conformité | Gestion Velora",
       metaDescription:
         "Gestion de condo à Montréal : administration quotidienne, finances, entretien, communication et soutien aux copropriétaires.",
       description:
-        "Vous cherchez une firme de gestion de condo à Montréal ? Gestion Velora agit comme gestionnaire de copropriété et assure l'administration complète de votre condo : syndicat de copropriété, budget, fonds de prévoyance, entretien des parties communes, assemblée générale et conformité Loi 141. Nos professionnels interviennent dans tous les quartiers de Montréal et la grande région métropolitaine, sur un parc de plus de 200 unités suivi par une équipe de réponse disponible 24/7.",
+        "Vous cherchez une firme de gestion de condo à Montréal ? Gestion Velora agit comme gestionnaire de copropriété et assure l'administration complète de votre condo : syndicat de copropriété, budget, fonds de prévoyance, entretien des parties communes, assemblée générale et suivi des obligations du Code civil du Québec. Nos professionnels interviennent dans tous les quartiers de Montréal et la grande région métropolitaine, sur un parc de plus de 200 unités suivi par une équipe de réponse disponible 24/7.",
       offerings: [
         {
           title: "Administration du syndicat de condo",
@@ -881,12 +881,12 @@ export const fr = {
             "Tenue de l'assemblée générale annuelle (AGA)",
             "Convocation, procès-verbaux et registre de copropriété",
             "Application de la déclaration de copropriété",
-            "Conformité Loi 141 et règlements municipaux",
+            "Suivi du Code civil du Québec et des règlements municipaux",
           ],
           detailItems: [
             "Préparation complète de l'AGA : ordre du jour, convocations légales, procès-verbaux et suivi des décisions.",
             "Tenue et mise à jour continue du registre de copropriété accessible au conseil d'administration.",
-            "Veille réglementaire pour maintenir le condo en conformité avec la Loi 141 et les règlements en vigueur.",
+            "Veille réglementaire : Code civil du Québec, carnet et étude du fonds de prévoyance (Lois 16 et 31), assurances (Loi 141) et règlements municipaux.",
             "Interface unique entre le CA, les copropriétaires et les fournisseurs pour simplifier la gouvernance.",
           ],
         },
@@ -947,7 +947,7 @@ export const fr = {
         },
         {
           q: "Mon condo est-il trop petit pour faire appel à un gestionnaire professionnel ?",
-          a: "Non. Nous travaillons avec des immeubles dès 6 unités. Pour les petits condos, l'apport d'un gestionnaire professionnel est souvent encore plus précieux : les membres du CA ont moins de temps et d'expertise à y consacrer, et les erreurs de gestion (fonds de prévoyance insuffisant, non-conformité Loi 141) peuvent coûter cher.",
+          a: "Non. Nous travaillons avec des immeubles dès 6 unités. Pour les petits condos, l'apport d'un gestionnaire professionnel est souvent encore plus précieux : les membres du CA ont moins de temps et d'expertise à y consacrer, et les erreurs de gestion (fonds de prévoyance insuffisant, obligations du Code civil non suivies) peuvent coûter cher.",
         },
         {
           q: "Peut-on changer de firme de gestion de condo en cours d'année ?",

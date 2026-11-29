@@ -1089,6 +1089,15 @@ function buildBlogMainHtml(locale: "fr" | "en", slug: string): string {
   // once the raw-HTML test reads on 2027-01-15 (branch feat/prerender-full-articles);
   // the TAL article is not a test control, so it goes early (2026-11-26).
   const isFullText = [
+    "avenir-gestion-immobiliere-intelligente-2026",
+    "maintenance-preventive-economise-millions",
+    "gestion-copropriete-montreal-reglementation",
+    "syndicat-copropriete-fonctionnement",
+    "cout-gestionnaire-copropriete-montreal",
+    "gestion-condo-autogestion-ou-gestionnaire",
+    "loi-141-obligations-syndicat-copropriete",
+    "obligations-conseil-administration-copropriete",
+    "choisir-gestionnaire-condo-montreal",
     "erreurs-syndicats-autogeres-loi-16",
     "checklist-loi-16-syndicat-copropriete",
     "augmentation-loyer-montreal-regles-calcul-tal",

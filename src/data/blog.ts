@@ -5,6 +5,14 @@ import { tenantRiskBlogPosts } from "./blog-tenant-risk";
 import { condoAdvertorial } from "./blog-condo-advertorial";
 import { loi16Checklist } from "./blog-loi16-checklist";
 
+// Official Québec sources checked on 2026-11-29; distinguish insurance from reserve studies.
+const CIVIL_CODE_CONDO_URL =
+  "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/CodificationsAdministratives/CCQ_LIVRE_IV.pdf";
+const QUEBEC_CONDO_RULES_URL =
+  "https://www.quebec.ca/habitation-territoire/achat-vente/condos-coproprietes/mesures-coproprietes";
+const LAW_141_URL =
+  "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/fr/2018/2018C23F.PDF";
+
 /** A data table rendered after a section's paragraphs (fee studies, benchmarks). */
 export interface BlogTable {
   caption: string;
@@ -91,7 +99,7 @@ export const blogPosts: BlogPost[] = [
     slug: "avenir-gestion-immobiliere-intelligente-2026",
     image: blogCoverPath("cover-future-management.webp"),
     datePublished: "2026-02-15",
-    dateModified: "2026-04-01",
+    dateModified: "2026-11-29",
     fr: {
       category: "Actualités",
       date: "Février 2026",
@@ -112,12 +120,19 @@ export const blogPosts: BlogPost[] = [
             ],
             "Selon des analyses sectorielles du marché locatif canadien (SCHL, 2024), la pression sur les coûts et le taux d'occupation pousse les gestionnaires vers des indicateurs plus fréquents, bien au-delà du seul exercice financier annuel. Un suivi mensuel permet d'ajuster les loyers, d'anticiper les travaux urgents et de repérer les tendances de vacance avant qu'elles n'impactent le rendement. Sur le marché montréalais, où la réglementation et la concurrence évoluent vite, cette réactivité repose entièrement sur la qualité de l'information disponible.",
             "L'intelligence artificielle et les outils d'automatisation s'intègrent progressivement, non pour remplacer le jugement du gestionnaire, mais pour libérer du temps sur les tâches répétitives : rappels de loyer, suivis de maintenance standardisés, rapports d'exploitation. La valeur ajoutée humaine reste dans l'arbitrage : négociation en situation tendue, gestion d'une urgence structurelle ou médiation entre copropriétaires lors de décisions stratégiques difficiles.",
+            [
+              "Sources officielles : ",
+              { text: "Code civil du Québec, art. 1070–1073 et 1087", to: CIVIL_CODE_CONDO_URL },
+              "; ",
+              { text: "Québec — règles de gestion des copropriétés (Lois 16 et 31)", to: QUEBEC_CONDO_RULES_URL },
+              ".",
+            ],
           ],
         },
         {
           heading: "Comment les syndicats et investisseurs tirent-ils parti des plateformes numériques ?",
           paragraphs: [
-            "Les conseils d'administration peuvent centraliser les documents d'assemblée, les contrats et l'historique complet des travaux, ce qui répond directement à l'exigence de transparence prévue par la Loi sur la copropriété des immeubles (Québec, RLRQ c. C-6.1). Un historique bien documenté réduit les litiges lors des assemblées générales et simplifie le transfert de dossier lors d'un changement de gestionnaire ou d'une vente d'unité.",
+            "Les conseils d'administration peuvent centraliser les documents d'assemblée, les contrats et l'historique complet des travaux, ce qui répond directement à l'exigence de transparence prévue par le Code civil du Québec (art. 1070 et 1070.1). Un historique bien documenté réduit les litiges lors des assemblées générales et simplifie le transfert de dossier lors d'un changement de gestionnaire ou d'une vente d'unité.",
             "Pour les investisseurs disposant de plusieurs propriétés à Montréal, les tableaux de bord comparatifs permettent d'identifier rapidement quel immeuble sous-performe et où concentrer les investissements. Cela s'avère particulièrement précieux quand le fonds de prévoyance et les études de réserve conditionnent les décisions pluriannuelles, chaque dollar mal orienté aujourd'hui peut générer des appels de fonds imprévus demain.",
             "Les copropriétaires individuels bénéficient eux aussi de cette transparence accrue : l'accès numérique aux procès-verbaux, aux états financiers et aux communications du syndicat réduit le sentiment de manque d'information souvent à l'origine des tensions internes. Une gouvernance numérique bien structurée transforme la relation de gestion en acte de confiance durable, pas seulement en obligation légale.",
           ],
@@ -156,12 +171,19 @@ export const blogPosts: BlogPost[] = [
             ],
             "Canadian rental market analysis (CMHC, 2024) highlights mounting cost and occupancy pressure, pushing managers toward more frequent performance indicators, well beyond the annual financial close. Monthly dashboards allow rent adjustments, early identification of maintenance trends, and vacancy forecasting before shortfalls materialize. In Montreal's evolving regulatory and competitive landscape, that kind of responsiveness depends entirely on the quality of available data.",
             "AI tools and automation are progressively entering property management, not to replace manager judgment, but to free time from repetitive tasks: rent reminders, standardized maintenance follow-ups, operational reports. Human value remains where it matters most: resolving tense tenant situations, managing structural emergencies, or facilitating condo board decisions with long-term financial consequences.",
+            [
+              "Official sources: ",
+              { text: "Civil Code of Québec, arts. 1070–1073 and 1087 (French text)", to: CIVIL_CODE_CONDO_URL },
+              "; ",
+              { text: "Québec — divided co-ownership management rules (Laws 16 and 31, in French)", to: QUEBEC_CONDO_RULES_URL },
+              ".",
+            ],
           ],
         },
         {
           heading: "How do condo boards and investors benefit from digital platforms?",
           paragraphs: [
-            "Boards can centralize meeting materials, contracts, and the full work history of a building, directly supporting transparency obligations under Quebec's Act respecting divided co-ownership (C-6.1). Well-maintained digital records reduce disputes at annual meetings and simplify handoffs when managers change or units are sold.",
+            "Boards can centralize meeting materials, contracts, and the full work history of a building, directly supporting transparency obligations under the Civil Code of Québec (arts. 1070 and 1070.1). Well-maintained digital records reduce disputes at annual meetings and simplify handoffs when managers change or units are sold.",
             "For investors managing several Montreal properties, comparative dashboards quickly identify underperforming assets and clarify where capital should be concentrated. This is especially valuable when reserve studies and reserve funds are driving multi-year planning, and a poorly allocated dollar today can turn into an unexpected special assessment down the line.",
             "Individual unit owners benefit too: online access to minutes, financial statements, and syndicate communications reduces the information gap that typically fuels internal tensions. Well-structured digital governance turns property management into an act of sustained trust, not just a legal obligation.",
           ],
@@ -185,7 +207,7 @@ export const blogPosts: BlogPost[] = [
     slug: "maintenance-preventive-economise-millions",
     image: blogCoverPath("cover-preventive-maintenance.webp"),
     datePublished: "2026-01-14",
-    dateModified: "2026-04-01",
+    dateModified: "2026-11-29",
     fr: {
       category: "Technologie",
       date: "Janvier 2026",
@@ -202,12 +224,19 @@ export const blogPosts: BlogPost[] = [
             "Une panne non détectée (toiture, chauffage, ascenseur, plomberie principale) peut déclencher des dommages en cascade et des travaux d'urgence facturés à prime, souvent 20 à 40 % plus chers que les travaux planifiés selon les ordres de grandeur couramment cités en gestion d'actifs. À Montréal, où les hivers rigoureux accélèrent la dégradation des systèmes d'enveloppe et de chauffage, ce différentiel de coût est encore plus marqué : retarder un entretien de toiture d'une saison peut tripler la facture finale une fois les infiltrations d'eau établies.",
             "Les inspections régulières documentent l'état des équipements et alimentent les budgets prévisionnels plutôt que les surprises en milieu d'hiver. Un calendrier d'entretien annuel, partagé avec le conseil d'administration ou le propriétaire, permet de prendre des décisions budgétaires en avance et d'éviter les appels de fonds d'urgence qui fragilisent la confiance des copropriétaires au moment des assemblées.",
             "La maintenance préventive n'est pas uniquement une stratégie financière. C'est aussi une protection juridique. En cas d'incident (dégât des eaux, accident lié à un ascenseur, incendie par défaillance électrique), un historique d'entretien documenté démontre la diligence raisonnable du syndicat ou du propriétaire, réduisant significativement l'exposition en responsabilité civile.",
+            [
+              "Sources officielles : ",
+              { text: "Code civil du Québec, art. 1070–1073 et 1087", to: CIVIL_CODE_CONDO_URL },
+              "; ",
+              { text: "Québec — règles de gestion des copropriétés (Lois 16 et 31)", to: QUEBEC_CONDO_RULES_URL },
+              ".",
+            ],
           ],
         },
         {
           heading: "Comment le syndicat aligne-t-il entretien et fonds de prévoyance ?",
           paragraphs: [
-            "Au Québec, le fonds de prévoyance finance les travaux majeurs de remplacement et de réparation ; une étude de réserve actualisée traduit l'état des composantes majeures en coûts projetés et en échéances, permettant au syndicat d'ajuster les cotisations en conséquence (Loi sur la copropriété, RLRQ c. C-6.1). L'entretien courant bien documenté ralentit également la dégradation des composantes, repoussant certains remplacements coûteux et prolongeant la durée de vie effective des immeubles.",
+            "Au Québec, le fonds de prévoyance finance les travaux majeurs de remplacement et de réparation ; une étude de réserve actualisée traduit l'état des composantes majeures en coûts projetés et en échéances, permettant au syndicat d'ajuster les cotisations en conséquence (Code civil du Québec, art. 1071). L'entretien courant bien documenté ralentit également la dégradation des composantes, repoussant certains remplacements coûteux et prolongeant la durée de vie effective des immeubles.",
             [
               "Sans calendrier d'entretien structuré, le syndicat risque de surestimer ou sous-estimer ses charges opérationnelles, fragilisant la confiance des copropriétaires lors des assemblées. Pour en savoir plus sur la ",
               { text: "gestion complète d'un syndicat de copropriété à Montréal", to: "/services/syndicat-copropriete" },
@@ -241,12 +270,19 @@ export const blogPosts: BlogPost[] = [
             "An undetected failure (roof membrane, heating system, elevator, main plumbing) can cascade into emergency work that's often priced at a 20–40% premium over planned repairs in standard asset management practice. In Montreal, where severe winters accelerate wear on building envelopes and heating systems, that cost gap widens further: deferring a roof maintenance cycle by one season can easily triple the final invoice once water infiltration has done its damage.",
             "Regular inspections document equipment condition and feed budget forecasts instead of generating mid-winter surprises. A shared annual maintenance calendar, visible to the board or property owner, enables advance budget decisions and helps avoid emergency special assessments that erode owner confidence and create financial strain for unit holders.",
             "Preventive maintenance is also a legal shield. When incidents occur (water damage, elevator accidents, electrical fires) a documented maintenance history demonstrates the syndicate's or owner's reasonable diligence, substantially reducing liability exposure. Without records, defending against claims becomes difficult and expensive regardless of the actual care taken.",
+            [
+              "Official sources: ",
+              { text: "Civil Code of Québec, arts. 1070–1073 and 1087 (French text)", to: CIVIL_CODE_CONDO_URL },
+              "; ",
+              { text: "Québec — divided co-ownership management rules (Laws 16 and 31, in French)", to: QUEBEC_CONDO_RULES_URL },
+              ".",
+            ],
           ],
         },
         {
           heading: "How do boards align upkeep with the reserve fund?",
           paragraphs: [
-            "In Quebec, the reserve fund finances major replacements and repairs; an up-to-date reserve study translates major component condition into projected costs and timelines, allowing the board to calibrate contributions accordingly (Condo Act, C-6.1). Well-documented routine maintenance also slows component degradation, extending the effective lifespan of systems and deferring some costly replacements, which directly benefits the building's long-term financial health.",
+            "In Quebec, the reserve fund finances major replacements and repairs; an up-to-date reserve study translates major component condition into projected costs and timelines, allowing the board to calibrate contributions accordingly (Civil Code of Québec, art. 1071). Well-documented routine maintenance also slows component degradation, extending the effective lifespan of systems and deferring some costly replacements, which directly benefits the building's long-term financial health.",
             [
               "Without a structured maintenance schedule, boards risk mis-estimating operational charges, and owner confidence suffers at AGMs. For boards seeking professional support with ",
               { text: "condo management in Montreal", to: "/services/syndicat-copropriete" },
@@ -449,7 +485,7 @@ export const blogPosts: BlogPost[] = [
     slug: "gestion-copropriete-montreal-reglementation",
     image: blogCoverPath("cover-regulation.webp"),
     datePublished: "2025-10-08",
-    dateModified: "2026-04-01",
+    dateModified: "2026-11-29",
     fr: {
       category: "Actualités",
       date: "Octobre 2025",
@@ -463,9 +499,16 @@ export const blogPosts: BlogPost[] = [
         {
           heading: "Quelles lois encadrent le syndicat au Québec ?",
           paragraphs: [
-            "La Loi sur la copropriété des immeubles (RLRQ c. C-6.1) fixe les règles fondamentales pour les assemblées, le rôle du syndicat, la gestion du fonds de prévoyance et la conservation des archives. Cette loi a connu des modifications importantes ces dernières années pour renforcer les obligations des administrateurs et la transparence envers les copropriétaires, des changements qui ont accru la complexité de la gestion pour les petits syndicats sans ressources internes.",
+            "Le Code civil du Québec (CCQ-1991, art. 1038 à 1109) fixe les règles fondamentales pour les assemblées, le rôle du syndicat, la gestion du fonds de prévoyance et la conservation des archives. Ces dispositions ont connu des modifications importantes ces dernières années pour renforcer les obligations des administrateurs et la transparence envers les copropriétaires, des changements qui ont accru la complexité de la gestion pour les petits syndicats sans ressources internes.",
             "La Ville de Montréal peut imposer des exigences supplémentaires selon les travaux envisagés : permis de construction ou de rénovation, conformité aux normes de sécurité incendie, ou conditions d'accès aux façades et aux terrains adjacents. Ces exigences municipales s'ajoutent aux obligations provinciales et au règlement de copropriété lui-même, créant un cadre réglementaire à trois niveaux que le gestionnaire doit maîtriser.",
             "La méconnaissance de l'une de ces couches réglementaires peut entraîner des retards coûteux : travaux arrêtés faute de permis, assemblées invalides pour cause de convocations non conformes, ou décisions de conseil fragilisées par des majorités mal calculées. Un gestionnaire expérimenté anticipe ces risques grâce à un calendrier de conformité rigoureux.",
+            [
+              "Sources officielles : ",
+              { text: "Code civil du Québec, art. 1070–1073 et 1087", to: CIVIL_CODE_CONDO_URL },
+              "; ",
+              { text: "Québec — règles de gestion des copropriétés (Lois 16 et 31)", to: QUEBEC_CONDO_RULES_URL },
+              ".",
+            ],
           ],
         },
         {
@@ -498,14 +541,21 @@ export const blogPosts: BlogPost[] = [
       excerpt:
         "Quebec's Condo Act and municipal bylaws govern condo board management.",
       brief:
-        "Montreal condo boards operate under three regulatory layers: Quebec's Condo Act (C-6.1), City of Montreal bylaws, and the building's internal bylaw. The most common compliance gaps involve AGM notice timing, quorum calculation errors, and underfunded reserves. This article recaps each obligation and explains how a professional manager prevents the costly mistakes self-managed boards make most often.",
+        "Montreal condo boards operate under three regulatory layers: the Civil Code of Québec (CCQ-1991), City of Montreal bylaws, and the building's internal bylaw. The most common compliance gaps involve AGM notice timing, quorum calculation errors, and underfunded reserves. This article recaps each obligation and explains how a professional manager prevents the costly mistakes self-managed boards make most often.",
       sections: [
         {
           heading: "What laws govern Quebec condo boards?",
           paragraphs: [
-            "Quebec's Act respecting divided co-ownership (RLRQ c. C-6.1) sets the fundamental rules for meetings, syndicate responsibilities, reserve fund management, and record-keeping. The law has seen significant amendments in recent years, strengthening administrator obligations and owner transparency requirements, changes that have increased governance complexity for small self-managed boards.",
+            "The Civil Code of Québec (CCQ-1991, arts. 1038–1109) sets the fundamental rules for meetings, syndicate responsibilities, reserve fund management, and record-keeping. These provisions have seen significant amendments in recent years, strengthening administrator obligations and owner transparency requirements, changes that have increased governance complexity for small self-managed boards.",
             "The City of Montreal may impose additional requirements depending on planned work: building permits, fire safety compliance, or access conditions for facade work or adjacent properties. These municipal requirements layer on top of both provincial law and the building's internal bylaw, creating a three-tier regulatory framework that managers must actively monitor.",
             "Gaps in any of these regulatory layers can cause costly delays: work stopped for lack of permits, invalid meetings due to non-compliant notices, or board decisions challenged due to miscalculated majorities. An experienced manager pre-empts these risks with a rigorous compliance calendar and continuous regulatory monitoring.",
+            [
+              "Official sources: ",
+              { text: "Civil Code of Québec, arts. 1070–1073 and 1087 (French text)", to: CIVIL_CODE_CONDO_URL },
+              "; ",
+              { text: "Québec — divided co-ownership management rules (Laws 16 and 31, in French)", to: QUEBEC_CONDO_RULES_URL },
+              ".",
+            ],
           ],
         },
         {
@@ -794,7 +844,7 @@ export const blogPosts: BlogPost[] = [
     slug: "syndicat-copropriete-fonctionnement",
     image: blogCoverPath("cover-condo-board-howto.webp"),
     datePublished: "2026-03-10",
-    dateModified: "2026-04-20",
+    dateModified: "2026-11-29",
     fr: {
       category: "Copropriété",
       date: "Mars 2026",
@@ -813,12 +863,19 @@ export const blogPosts: BlogPost[] = [
               " ou assurée en autogestion par les membres du conseil d'administration. Le CA est élu par les copropriétaires en assemblée générale. Il détient les pouvoirs d'administration courante et doit rendre compte de ses décisions lors de l'AGA annuelle obligatoire.",
             ],
             "Le syndicat perçoit les charges communes (condo fees) auprès de chaque copropriétaire selon leurs quotes-parts inscrites dans la déclaration. Ces sommes servent à couvrir les dépenses d'exploitation (entretien, assurance, services communs) et à alimenter le fonds de prévoyance pour les travaux majeurs futurs.",
+            [
+              "Sources officielles : ",
+              { text: "Code civil du Québec, art. 1070–1073 et 1087", to: CIVIL_CODE_CONDO_URL },
+              "; ",
+              { text: "Québec — règles de gestion des copropriétés (Lois 16 et 31)", to: QUEBEC_CONDO_RULES_URL },
+              ".",
+            ],
           ],
         },
         {
           heading: "Quelles sont les responsabilités légales du syndicat ?",
           paragraphs: [
-            "Depuis la réforme du Code civil par la Loi 16 (2020) et l'entrée en vigueur de la Loi 141 sur les fonds de prévoyance (2022), les obligations du syndicat se sont considérablement renforcées. Le syndicat doit désormais mandater une étude de fonds de prévoyance tous les cinq ans, tenir un carnet d'entretien actualisé et divulguer son état financier à tout copropriétaire qui en fait la demande.",
+            "La Loi 16 (2019), puis la Loi 31 (2024), ont renforcé les règles du Code civil du Québec : carnet d’entretien (art. 1070.2) et étude du fonds de prévoyance (art. 1071). Le règlement est entré en vigueur le 14 août 2025. Les syndicats existants ont trois ans et un jour, soit jusqu’au 15 août 2028, pour obtenir leur premier carnet et leur première étude; l’étude est ensuite renouvelée tous les cinq ans. Le registre et sa consultation relèvent des articles 1070 et 1070.1.",
             "Le syndicat est également responsable de souscrire une assurance sur les parties communes et d'assurer la conformité de l'immeuble aux normes du bâtiment. En cas de sinistre ou de défaut d'entretien entraînant un préjudice à un copropriétaire ou à un tiers, le syndicat peut être tenu responsable. Une gestion rigoureuse est donc essentielle pour protéger le patrimoine collectif.",
             "Sur le plan judiciaire, le syndicat peut ester en justice pour défendre les intérêts communs : recouvrer des charges impayées, poursuivre un constructeur pour vices cachés ou réclamer des dommages. Il peut aussi être poursuivi. C'est pourquoi beaucoup de syndicats préfèrent déléguer l'administration à un professionnel agréé plutôt que de gérer ces responsabilités à titre bénévole.",
           ],
@@ -827,7 +884,7 @@ export const blogPosts: BlogPost[] = [
           heading: "Syndicat autogéré ou géré par un professionnel : quelle différence ?",
           paragraphs: [
             [
-              "L'autogestion convient aux petits immeubles (moins de 6 unités) où les copropriétaires ont le temps et les compétences nécessaires. Dès que l'immeuble prend de l'ampleur ou que la complexité administrative augmente (Loi 141, gestion des conflits, travaux majeurs), faire appel à une ",
+              "L'autogestion convient aux petits immeubles (moins de 6 unités) où les copropriétaires ont le temps et les compétences nécessaires. Dès que l'immeuble prend de l'ampleur ou que la complexité administrative augmente (assurances, suivi du Code civil, gestion des conflits, travaux majeurs), faire appel à une ",
               { text: "équipe de gestion de condo", to: "/services/gestion-condo" },
               " devient plus avantageux que de tout gérer bénévolement.",
             ],
@@ -855,12 +912,19 @@ export const blogPosts: BlogPost[] = [
               " or self-managed by a volunteer board. The board of directors is elected by unit owners at the annual general meeting (AGM). It holds ordinary management powers and must report to owners at the mandatory yearly AGM.",
             ],
             "The syndicat collects condo fees from each owner according to their fractional share (quote-part) registered in the declaration. These funds cover operating expenses (maintenance, insurance, shared services) and the reserve fund for future major work.",
+            [
+              "Official sources: ",
+              { text: "Civil Code of Québec, arts. 1070–1073 and 1087 (French text)", to: CIVIL_CODE_CONDO_URL },
+              "; ",
+              { text: "Québec — divided co-ownership management rules (Laws 16 and 31, in French)", to: QUEBEC_CONDO_RULES_URL },
+              ".",
+            ],
           ],
         },
         {
           heading: "What are the legal obligations of a condo board?",
           paragraphs: [
-            "Since the Civil Code reforms under Law 16 (2020) and the reserve fund rules of Law 141 (2022), condo board obligations have significantly increased. Boards must now commission a reserve fund study every five years, maintain an up-to-date maintenance log (carnet d'entretien), and disclose financial statements to any owner upon request.",
+            "Law 16 (2019), followed by Law 31 (2024), strengthened the Civil Code of Québec rules for maintenance logs (art. 1070.2) and reserve fund studies (art. 1071). The regulation took effect August 14, 2025. Existing syndicates have three years and one day, until August 15, 2028, to obtain their first log and study; the study is then renewed every five years. The register and consultation rights fall under articles 1070 and 1070.1.",
             "The condo board must also carry insurance on common areas and ensure the building meets construction standards. If damage occurs due to poor maintenance, the board may face legal liability. Rigorous management is therefore essential to protect the collective asset.",
             "Condo boards can sue and be sued. They can pursue construction defect claims, recover unpaid condo fees, and claim damages. This legal exposure is a major reason many buildings hire a professional property manager rather than relying solely on volunteer directors.",
           ],
@@ -869,7 +933,7 @@ export const blogPosts: BlogPost[] = [
           heading: "Self-managed vs. professionally managed: what's the difference?",
           paragraphs: [
             [
-              "Self-management works for small buildings (under 6 units) where owners have the time and skills. As complexity grows — Law 141 compliance, conflict resolution, major repairs — hiring a ",
+              "Self-management works for small buildings (under 6 units) where owners have the time and skills. As complexity grows — insurance, Civil Code obligations, conflict resolution, major repairs — hiring a ",
               { text: "professional condo management team", to: "/services/gestion-condo" },
               " becomes more cost-effective than managing everything on a volunteer basis.",
             ],
@@ -884,7 +948,7 @@ export const blogPosts: BlogPost[] = [
     slug: "cout-gestionnaire-copropriete-montreal",
     image: blogCoverPath("cover-manager-cost.webp"),
     datePublished: "2026-03-18",
-    dateModified: "2026-11-25",
+    dateModified: "2026-11-29",
     fr: {
       category: "Tarifs",
       date: "Mars 2026",
@@ -903,12 +967,19 @@ export const blogPosts: BlogPost[] = [
             ],
             "Ces honoraires couvrent l'administration courante : comptabilité, perception des charges, coordination des travaux, correspondance, préparation des assemblées et suivi réglementaire. Certaines firmes facturent des extras pour la gestion des urgences hors heures, la préparation de l'étude de fonds de prévoyance ou le suivi judiciaire. Il est important de comparer les devis en détail pour éviter les mauvaises surprises.",
             "Des services additionnels comme la gestion des conflits entre copropriétaires, le suivi des assurances ou l'assistance à la planification des travaux majeurs peuvent être inclus dans un forfait premium ou facturés séparément. Demandez toujours un contrat détaillant l'ensemble des postes inclus et les seuils de facturation supplémentaire.",
+            [
+              "Sources officielles : ",
+              { text: "Code civil du Québec, art. 1070–1073 et 1087", to: CIVIL_CODE_CONDO_URL },
+              "; ",
+              { text: "Québec — règles de gestion des copropriétés (Lois 16 et 31)", to: QUEBEC_CONDO_RULES_URL },
+              ".",
+            ],
           ],
         },
         {
           heading: "Gestion professionnelle ou autogestion : une question de retour sur investissement",
           paragraphs: [
-            "Il est tentant de comparer le coût d'un gestionnaire à zéro pour l'autogestion. Mais l'autogestion a un coût réel : temps bénévole des administrateurs, risques d'erreurs comptables, manque de rigueur dans le suivi des travaux et exposition légale si les obligations de la Loi 141 ne sont pas respectées. Pour un immeuble de 20 unités, une base de 33 $ à 36 $ / unité, logiciel de gestion inclus, représente environ 660 $ à 720 $ / mois. Un seul appel de fonds évité grâce à un fonds de prévoyance bien géré peut couvrir plusieurs années de frais.",
+            "Il est tentant de comparer le coût d'un gestionnaire à zéro pour l'autogestion. Mais l'autogestion a un coût réel : temps bénévole des administrateurs, risques d'erreurs comptables, manque de rigueur dans le suivi des travaux et exposition légale si les obligations du Code civil du Québec ne sont pas respectées. Pour un immeuble de 20 unités, une base de 33 $ à 36 $ / unité, logiciel de gestion inclus, représente environ 660 $ à 720 $ / mois. Un seul appel de fonds évité grâce à un fonds de prévoyance bien géré peut couvrir plusieurs années de frais.",
             "La valeur d'une gestion rigoureuse se reflète aussi dans la valeur des unités. Les acheteurs et prêteurs hypothécaires examinent de près l'état financier du syndicat, la santé du fonds de prévoyance et la qualité des processus administratifs. Un immeuble bien géré se revend mieux et se finance plus facilement.",
             [
               "Pour les syndicats qui souhaitent conserver un certain contrôle, des formules de co-gestion permettent de déléguer les tâches les plus chronophages (comptabilité, appels de fonds, suivi des travaux) tout en conservant la prise de décision au sein du CA. Consultez nos ",
@@ -945,6 +1016,13 @@ export const blogPosts: BlogPost[] = [
             ],
             "These fees usually cover routine administration: accounting, fee collection, contractor coordination, owner communications, AGM preparation, and regulatory compliance. Some firms charge extras for after-hours emergencies, reserve fund study coordination, or legal follow-up. Always compare proposals in detail to avoid surprises.",
             "Additional services such as conflict resolution, insurance coordination, or major work planning may be included in a premium package or billed separately. Always ask for a contract that clearly details what is included in the base fee and what triggers additional billing.",
+            [
+              "Official sources: ",
+              { text: "Civil Code of Québec, arts. 1070–1073 and 1087 (French text)", to: CIVIL_CODE_CONDO_URL },
+              "; ",
+              { text: "Québec — divided co-ownership management rules (Laws 16 and 31, in French)", to: QUEBEC_CONDO_RULES_URL },
+              ".",
+            ],
           ],
         },
         {
@@ -984,14 +1062,14 @@ export const blogPosts: BlogPost[] = [
     slug: "gestion-condo-autogestion-ou-gestionnaire",
     image: blogCoverPath("cover-self-vs-pro.webp"),
     datePublished: "2026-03-25",
-    dateModified: "2026-04-20",
+    dateModified: "2026-11-29",
     fr: {
       category: "Copropriété",
       date: "Mars 2026",
       title: "Gestion de condo : autogestion ou gestionnaire professionnel ?",
       metaTitle: "Gestion condo : auto ou professionnel ?",
       excerpt: "Faut-il autogérer votre condo ou faire appel à un gestionnaire professionnel ? Ce guide compare les deux options pour vous aider à décider.",
-      brief: "L'autogestion convient aux petits immeubles dont les administrateurs ont le temps et les compétences nécessaires. Dès que la complexité augmente — Loi 141, travaux majeurs, conflits de copropriété — un gestionnaire professionnel offre un meilleur rapport risque/coût et protège la valeur de l'immeuble sur le long terme.",
+      brief: "L'autogestion convient aux petits immeubles dont les administrateurs ont le temps et les compétences nécessaires. Dès que la complexité augmente — obligations du Code civil, travaux majeurs, conflits de copropriété — un gestionnaire professionnel offre un meilleur rapport risque/coût et protège la valeur de l'immeuble sur le long terme.",
       sections: [
         {
           heading: "Quand l'autogestion est-elle viable pour un condo ?",
@@ -1002,7 +1080,14 @@ export const blogPosts: BlogPost[] = [
               " est envisageable dans un immeuble de petite taille (moins de 8 unités) où les copropriétaires se connaissent bien, où les finances sont simples et où les parties communes nécessitent peu d'entretien. Elle requiert qu'au moins un administrateur dispose de compétences en comptabilité, en droit de la copropriété et en gestion de projet pour superviser les travaux.",
             ],
             "L'autogestion présente des avantages réels : économies sur les honoraires de gestion, contrôle direct sur les décisions et connaissance fine de l'immeuble par ses occupants. Toutefois, elle expose le syndicat à des risques importants si les administrateurs manquent de temps ou d'expertise : retards dans les appels de fonds, non-conformité réglementaire, conflits non résolus.",
-            "La Loi 141 a considérablement complexifié les obligations des syndicats depuis 2022 : étude de fonds de prévoyance obligatoire tous les cinq ans, carnet d'entretien structuré, nouvelles règles d'assurance. Ces exigences demandent un suivi rigoureux que peu de syndicats autogérés peuvent assurer sans l'aide d'un professionnel.",
+            "Les obligations doivent être distinguées : la Loi 141 (2018) a réformé l’assurance et le fonds d’auto assurance. La Loi 16 (2019), complétée par la Loi 31 (2024), encadre le carnet d’entretien (C.c.Q., art. 1070.2) et l’étude du fonds de prévoyance (art. 1071). Le règlement du 14 août 2025 accorde aux syndicats existants trois ans et un jour, jusqu’au 15 août 2028, pour obtenir leur premier carnet et leur première étude. L’étude est ensuite renouvelée tous les cinq ans; le conseil met le carnet à jour au moins annuellement et le fait réviser selon le cycle réglementaire applicable.",
+            [
+              "Sources officielles : ",
+              { text: "Code civil du Québec, art. 1070–1073 et 1087", to: CIVIL_CODE_CONDO_URL },
+              "; ",
+              { text: "Québec — règles de gestion des copropriétés (Lois 16 et 31)", to: QUEBEC_CONDO_RULES_URL },
+              ".",
+            ],
           ],
         },
         {
@@ -1033,7 +1118,7 @@ export const blogPosts: BlogPost[] = [
       title: "Condo self-management vs. professional manager: which is right?",
       metaTitle: "Condo self-management vs pro manager",
       excerpt: "Should you self-manage your condo board or hire a professional manager? This guide compares both options to help you decide.",
-      brief: "Self-management works for small buildings where directors have enough time and expertise. As complexity grows — Law 141 compliance, major repairs, owner disputes — a professional condo manager offers a better risk/cost ratio and protects long-term building value.",
+      brief: "Self-management works for small buildings where directors have enough time and expertise. As complexity grows — Civil Code obligations, major repairs, owner disputes — a professional condo manager offers a better risk/cost ratio and protects long-term building value.",
       sections: [
         {
           heading: "When is condo self-management a viable option?",
@@ -1044,7 +1129,14 @@ export const blogPosts: BlogPost[] = [
               " is feasible in small buildings (fewer than 8 units) where owners know each other well, finances are straightforward, and common areas require minimal maintenance. It requires at least one director with skills in accounting, Quebec condo law, and project management to oversee maintenance work.",
             ],
             "Self-management has real advantages: savings on management fees, direct control over decisions, and intimate knowledge of the building. However, it exposes the board to significant risks if directors lack time or expertise: delays in fee collection, regulatory non-compliance, unresolved disputes.",
-            "Law 141 has substantially increased condo board obligations since 2022: mandatory reserve fund studies every five years, structured maintenance logs, and new insurance rules. These requirements demand rigorous follow-up that few self-managed boards can sustain without professional help.",
+            "The duties come from different reforms: Law 141 (2018) reformed insurance and the self-insurance fund. Law 16 (2019), supplemented by Law 31 (2024), governs the maintenance log (Civil Code, art. 1070.2) and reserve fund study (art. 1071). The August 14, 2025 regulation gives existing syndicates three years and one day, until August 15, 2028, to obtain their first log and study. The study is then renewed every five years; the board updates the log at least annually and arranges professional revision on the applicable regulatory cycle.",
+            [
+              "Official sources: ",
+              { text: "Civil Code of Québec, arts. 1070–1073 and 1087 (French text)", to: CIVIL_CODE_CONDO_URL },
+              "; ",
+              { text: "Québec — divided co-ownership management rules (Laws 16 and 31, in French)", to: QUEBEC_CONDO_RULES_URL },
+              ".",
+            ],
           ],
         },
         {
@@ -1074,7 +1166,7 @@ export const blogPosts: BlogPost[] = [
     slug: "loi-141-obligations-syndicat-copropriete",
     image: blogCoverPath("cover-law141.webp"),
     datePublished: "2026-04-02",
-    dateModified: "2026-09-14",
+    dateModified: "2026-11-29",
     fr: {
       category: "Réglementation",
       date: "Avril 2026",
@@ -1089,13 +1181,25 @@ export const blogPosts: BlogPost[] = [
             [
               "Adoptée en 2018, la Loi 141 a surtout réformé l'assurance des ",
               { text: "syndicats de copropriété", to: "/services/syndicat-copropriete" },
-              " : couverture de l'immeuble, valeur de reconstruction, responsabilité civile, franchises et fonds d'auto assurance. Ses mesures sont entrées en vigueur progressivement entre 2020 et 2022.",
+              " : couverture de l'immeuble, valeur de reconstruction, responsabilité civile, franchises et fonds d'auto assurance. Ses mesures sont entrées en vigueur progressivement, dès 2018 pour certaines dispositions et jusqu’en 2022 pour le fonds d’auto assurance.",
             ],
             "Le carnet d'entretien et l'étude du fonds de prévoyance ne sont pas des obligations de la Loi 141. Ils proviennent de la Loi 16 et du règlement sur la gestion des copropriétés divises entré en vigueur le 14 août 2025. Mélanger les deux lois mène à de mauvais échéanciers et à des mandats professionnels incomplets.",
             [
               "Le conseil devrait maintenir deux calendriers liés : un calendrier Loi 141 pour l'assurance, l'évaluation de reconstruction et le fonds d'auto assurance; un calendrier ",
               { text: "Loi 16 pour le carnet et l'étude", to: "/blog/loi-16-copropriete-quebec-echeances-conformite" },
               ". Les trois fonds demeurent intégrés au même exercice budgétaire annuel.",
+            ],
+            [
+              "Sources officielles : ",
+              { text: "Code civil du Québec, art. 1070–1073 et 1087", to: CIVIL_CODE_CONDO_URL },
+              "; ",
+              { text: "Québec — règles de gestion des copropriétés (Lois 16 et 31)", to: QUEBEC_CONDO_RULES_URL },
+              ".",
+            ],
+            [
+              "La ",
+              { text: "Loi 141 (2018, chapitre 23), art. 638–641", to: LAW_141_URL },
+              " a aussi ajouté la description des parties privatives au registre (C.c.Q., art. 1070) pour distinguer les améliorations aux fins d’assurance. La tenue générale et la consultation du registre relèvent des articles 1070 et 1070.1; le fonds d’auto assurance relève de l’article 1071.1.",
             ],
           ],
         },
@@ -1139,13 +1243,25 @@ export const blogPosts: BlogPost[] = [
             [
               "Adopted in 2018, Law 141 principally reformed insurance rules for Quebec ",
               { text: "condo boards (syndicats)", to: "/services/syndicat-copropriete" },
-              ": building coverage, reconstruction value, liability, deductibles, and the self-insurance fund. Its measures came into force progressively between 2020 and 2022.",
+              ": building coverage, reconstruction value, liability, deductibles, and the self-insurance fund. Its measures took effect progressively, beginning in 2018 for some provisions and extending to 2022 for the self-insurance fund.",
             ],
             "The maintenance log and reserve fund study are not Law 141 obligations. They arise from Law 16 and the divided co-ownership management regulation effective August 14, 2025. Confusing the two statutes produces incorrect deadlines and incomplete professional mandates.",
             [
               "The board should maintain two connected calendars: a Law 141 calendar for insurance, reconstruction valuation, and the self-insurance fund; and a ",
               { text: "Law 16 calendar for the log and study", to: "/en/blog/loi-16-copropriete-quebec-echeances-conformite" },
               ". All three funds still meet in the same annual budgeting exercise.",
+            ],
+            [
+              "Official sources: ",
+              { text: "Civil Code of Québec, arts. 1070–1073 and 1087 (French text)", to: CIVIL_CODE_CONDO_URL },
+              "; ",
+              { text: "Québec — divided co-ownership management rules (Laws 16 and 31, in French)", to: QUEBEC_CONDO_RULES_URL },
+              ".",
+            ],
+            [
+              "Law 141 (",
+              { text: "2018, chapter 23, sections 638–641", to: LAW_141_URL },
+              ") also added the description of private portions to the register (Civil Code, art. 1070) to identify improvements for insurance. General register and access duties fall under articles 1070 and 1070.1; the self-insurance fund falls under article 1071.1.",
             ],
           ],
         },
@@ -1270,7 +1386,7 @@ export const blogPosts: BlogPost[] = [
     slug: "obligations-conseil-administration-copropriete",
     image: blogCoverPath("cover-board-duties.webp"),
     datePublished: "2026-04-08",
-    dateModified: "2026-04-20",
+    dateModified: "2026-11-29",
     fr: {
       category: "Gouvernance",
       date: "Avril 2026",
@@ -1287,8 +1403,15 @@ export const blogPosts: BlogPost[] = [
               { text: "syndicat de copropriété", to: "/services/syndicat-copropriete" },
               ". Ses membres, élus en assemblée générale, ont l'obligation d'administrer l'immeuble avec la prudence et la diligence d'une personne raisonnable (article 1085 du Code civil du Québec). Cette norme implique de prendre des décisions éclairées, de documenter les délibérations et d'agir dans le meilleur intérêt de l'ensemble des copropriétaires.",
             ],
-            "Parmi les obligations essentielles du CA : tenir l'assemblée générale annuelle dans les six mois suivant la clôture de l'exercice financier, présenter les états financiers vérifiés, adopter le budget de l'exercice suivant, renouveler l'étude de fonds de prévoyance tous les cinq ans, et mettre à jour le carnet d'entretien. Ces obligations ont été renforcées par la Loi 16 (2020) et la Loi 141 (2022).",
+            "Le CA prépare l’assemblée annuelle et les documents financiers exigés par l’article 1087 du Code civil du Québec. Il fixe les contributions aux charges communes après consultation de l’assemblée (art. 1072). Le carnet d’entretien (art. 1070.2) et l’étude du fonds de prévoyance (art. 1071) relèvent des Lois 16 (2019) et 31 (2024), avec un règlement en vigueur depuis le 14 août 2025. Les syndicats existants ont trois ans et un jour, jusqu’au 15 août 2028, pour leur premier carnet et leur première étude. L’étude est ensuite renouvelée tous les cinq ans; le carnet est mis à jour au moins annuellement et révisé selon le cycle réglementaire applicable. La Loi 141 (2018) concerne notamment l’assurance et le fonds d’auto assurance, un volet distinct.",
             "Le CA doit également s'assurer que l'immeuble est adéquatement assuré à la valeur de remplacement à neuf, que les entrepreneurs mandatés sont qualifiés et assurés, et que les décisions importantes (travaux majeurs, modifications de règlement) sont approuvées en assemblée ou par résolution du CA. La tenue à jour des registres du syndicat (procès-verbaux, contrats, correspondance) est aussi une obligation légale.",
+            [
+              "Sources officielles : ",
+              { text: "Code civil du Québec, art. 1070–1073 et 1087", to: CIVIL_CODE_CONDO_URL },
+              "; ",
+              { text: "Québec — règles de gestion des copropriétés (Lois 16 et 31)", to: QUEBEC_CONDO_RULES_URL },
+              ".",
+            ],
           ],
         },
         {
@@ -1329,8 +1452,15 @@ export const blogPosts: BlogPost[] = [
               { text: "condo board (syndicat)", to: "/services/syndicat-copropriete" },
               ". Its elected members must administer the building with the prudence and diligence of a reasonable person (Quebec Civil Code article 1085). This standard means making informed decisions, documenting deliberations, and acting in the best interest of all unit owners.",
             ],
-            "Key board obligations include: holding the annual general meeting within six months of fiscal year end, presenting audited financial statements, adopting the following year's budget, renewing the reserve fund study every five years, and updating the maintenance log. These obligations were strengthened by Law 16 (2020) and Law 141 (2022).",
+            "The board prepares the annual meeting and the financial documents required by article 1087 of the Civil Code of Québec. It sets common-charge contributions after consulting the owners’ meeting (art. 1072). Maintenance logs (art. 1070.2) and reserve fund studies (art. 1071) arise from Laws 16 (2019) and 31 (2024), with a regulation effective August 14, 2025. Existing syndicates have three years and one day, until August 15, 2028, to obtain their first log and study. Studies are then renewed every five years; the log is updated at least annually and professionally revised on the applicable cycle. Law 141 (2018) concerns insurance and the self-insurance fund, a separate set of duties.",
             "The board must also ensure the building is adequately insured at full replacement cost, that contractors are qualified and insured, and that major decisions (large repairs, by-law changes) are approved at an AGM or by board resolution. Keeping the condo's records up to date (minutes, contracts, correspondence) is also a legal obligation.",
+            [
+              "Official sources: ",
+              { text: "Civil Code of Québec, arts. 1070–1073 and 1087 (French text)", to: CIVIL_CODE_CONDO_URL },
+              "; ",
+              { text: "Québec — divided co-ownership management rules (Laws 16 and 31, in French)", to: QUEBEC_CONDO_RULES_URL },
+              ".",
+            ],
           ],
         },
         {
@@ -1450,14 +1580,14 @@ export const blogPosts: BlogPost[] = [
     slug: "choisir-gestionnaire-condo-montreal",
     image: blogCoverPath("cover-choose-condo-manager.webp"),
     datePublished: "2026-04-15",
-    dateModified: "2026-11-25",
+    dateModified: "2026-11-29",
     fr: {
       category: "Conseils",
       date: "Avril 2026",
       title: "Comment choisir son gestionnaire de condo à Montréal",
       metaTitle: "Choisir gestionnaire condo Montréal",
       excerpt: "Choisir le bon gestionnaire de condo à Montréal est une décision importante pour votre syndicat. Voici les critères essentiels et les questions à poser.",
-      brief: "Pour choisir un gestionnaire de condo à Montréal, évaluez la transparence des rapports financiers, la réactivité aux urgences, l'expertise en réglementation québécoise (Loi 141, Code civil), les références vérifiables et la qualité des outils numériques mis à disposition. Un bon gestionnaire est un partenaire à long terme, pas un prestataire de services courants.",
+      brief: "Pour choisir un gestionnaire de condo à Montréal, évaluez la transparence des rapports financiers, la réactivité aux urgences, l'expertise en réglementation québécoise (Code civil, Lois 16 et 31 pour le carnet et l’étude, Loi 141 pour l’assurance), les références vérifiables et la qualité des outils numériques mis à disposition. Un bon gestionnaire est un partenaire à long terme, pas un prestataire de services courants.",
       sections: [
         {
           heading: "Quels critères évaluer pour choisir un gestionnaire de condo ?",
@@ -1469,6 +1599,13 @@ export const blogPosts: BlogPost[] = [
             ],
             "Demandez à voir des exemples de rapports mensuels. Un bon gestionnaire produit des rapports clairs qui permettent au CA de suivre les dépenses réelles vs budget, l'état du fonds de prévoyance, les demandes de maintenance en cours et les indicateurs de performance clés. Des rapports opaques ou excessivement complexes sont un signe de mauvaise gestion ou d'un manque de transparence.",
             "Vérifiez les affiliations professionnelles : l'RGCQ (Regroupement des gestionnaires et copropriétaires du Québec) regroupe les firmes engagées dans les meilleures pratiques de gestion de copropriété. Certains gestionnaires sont aussi membres de l'OACIQ ou détiennent des certifications en gestion immobilière. Ces affiliations ne garantissent pas la qualité mais indiquent un engagement envers les standards de l'industrie.",
+            [
+              "Sources officielles : ",
+              { text: "Code civil du Québec, art. 1070–1073 et 1087", to: CIVIL_CODE_CONDO_URL },
+              "; ",
+              { text: "Québec — règles de gestion des copropriétés (Lois 16 et 31)", to: QUEBEC_CONDO_RULES_URL },
+              ".",
+            ],
           ],
         },
         {
@@ -1487,7 +1624,7 @@ export const blogPosts: BlogPost[] = [
               { text: "gestionnaires de copropriété", to: "/services/syndicat-copropriete" },
               " montréalais avec une approche fondée sur la transparence, la rigueur et la disponibilité. Nos rapports mensuels sont accessibles en tout temps via le portail copropriétaires, notre ligne d'urgence est disponible 24/7, et chaque mandat est géré par un gestionnaire dédié qui connaît votre immeuble en profondeur.",
             ],
-            "Notre expertise couvre l'ensemble des obligations réglementaires québécoises : conformité Loi 141, étude de fonds de prévoyance, carnet d'entretien, préparation des AGA, gestion des assurances et coordination des travaux majeurs. Nous travaillons avec un réseau de fournisseurs qualifiés et assurés, sélectionnés pour leur fiabilité et leurs tarifs compétitifs.",
+            "Notre expertise couvre l'ensemble des obligations réglementaires québécoises : suivi des assurances et du fonds d’auto assurance (Loi 141), coordination de l’étude du fonds de prévoyance et du carnet d’entretien (Lois 16 et 31), préparation des AGA et coordination des travaux majeurs. Nous travaillons avec un réseau de fournisseurs qualifiés et assurés, sélectionnés pour leur fiabilité et leurs tarifs compétitifs.",
             "Nous proposons une évaluation gratuite et sans engagement de votre situation pour vous recommander la formule de gestion la mieux adaptée. Contactez notre équipe pour discuter de votre mandat et recevoir une soumission transparente dans les 48 heures.",
           ],
         },
@@ -1499,7 +1636,7 @@ export const blogPosts: BlogPost[] = [
       title: "How to choose a condo manager in Montreal",
       metaTitle: "Choose condo manager Montreal",
       excerpt: "Choosing the right condo manager in Montreal is a critical decision for your board. Here are the key criteria and questions to ask before signing.",
-      brief: "To choose a condo manager in Montreal, evaluate financial report transparency, emergency responsiveness, expertise in Quebec regulation (Law 141, Civil Code), verifiable references, and quality of digital tools. A good manager is a long-term partner, not just a service provider.",
+      brief: "To choose a condo manager in Montreal, evaluate financial report transparency, emergency responsiveness, expertise in Quebec regulation (Civil Code, Laws 16 and 31 for logs and studies, Law 141 for insurance), verifiable references, and quality of digital tools. A good manager is a long-term partner, not just a service provider.",
       sections: [
         {
           heading: "What criteria matter most when choosing a condo manager?",
@@ -1511,6 +1648,13 @@ export const blogPosts: BlogPost[] = [
             ],
             "Ask to see sample monthly reports. A good manager produces clear reports that let the board track actual vs. budgeted expenses, reserve fund status, open maintenance requests, and key performance indicators. Opaque or overly complex reports are a sign of poor management or lack of transparency.",
             "Check professional affiliations: RGCQ (Regroupement des gestionnaires et copropriétaires du Québec) groups firms committed to condo management best practices. Some managers also hold OACIQ membership or property management certifications. Affiliations don't guarantee quality but indicate a commitment to industry standards.",
+            [
+              "Official sources: ",
+              { text: "Civil Code of Québec, arts. 1070–1073 and 1087 (French text)", to: CIVIL_CODE_CONDO_URL },
+              "; ",
+              { text: "Québec — divided co-ownership management rules (Laws 16 and 31, in French)", to: QUEBEC_CONDO_RULES_URL },
+              ".",
+            ],
           ],
         },
         {
@@ -1529,7 +1673,7 @@ export const blogPosts: BlogPost[] = [
               { text: "condo property managers", to: "/services/syndicat-copropriete" },
               " in Montreal with an approach grounded in transparency, rigor, and availability. Monthly reports are accessible anytime via the owner portal, our emergency line is available 24/7, and every mandate is managed by a dedicated manager who knows your building in depth.",
             ],
-            "Our expertise covers all Quebec regulatory obligations: Law 141 compliance, reserve fund studies, maintenance logs, AGM preparation, insurance management, and major work coordination. We work with a network of qualified, insured contractors selected for reliability and competitive rates.",
+            "Our expertise covers all Quebec regulatory obligations: insurance and self-insurance fund follow-up (Law 141), reserve fund study and maintenance log coordination (Laws 16 and 31), AGM preparation, and major work coordination. We work with a network of qualified, insured contractors selected for reliability and competitive rates.",
             "We offer a free, no-commitment assessment of your situation and recommend the best management package for your building. Contact our team to discuss your mandate and receive a transparent quote within 48 hours.",
           ],
         },

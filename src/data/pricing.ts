@@ -57,7 +57,7 @@ const EN: PricingContent = {
         features: [
           "Everything in Essential",
           "App & portal integrations",
-          "Reserve fund management (Loi 141)",
+          "Reserve fund management (Civil Code, art. 1071)",
           "Major work coordination",
           "Owner portal access",
           "24/7 emergency line",
@@ -169,7 +169,7 @@ const FR: PricingContent = {
         features: [
           "Tout ce qui est inclus dans Essentiel",
           "Intégrations applicatives et portails",
-          "Gestion du fonds de prévoyance (Loi 141)",
+          "Gestion du fonds de prévoyance (C.c.Q., art. 1071)",
           "Coordination des travaux majeurs",
           "Accès au portail copropriétaires",
           "Ligne d'urgence 24/7",

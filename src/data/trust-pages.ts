@@ -94,7 +94,7 @@ export const TRUST_PAGES: Record<TrustPageId, { fr: TrustPageLocale; en: TrustPa
               kind: "linkList",
               items: [
                 { label: "Gestion immobilière complète à Montréal", href: "/services", suffix: " : vue d’ensemble des trois mandats." },
-                { label: "Gestion de syndicat de copropriété", href: "/services/syndicat-copropriete", suffix: " : administration complète du syndicat — AGA, fonds de prévoyance, budget, charges communes, registre de copropriété, parties communes et conformité Loi 141." },
+                { label: "Gestion de syndicat de copropriété", href: "/services/syndicat-copropriete", suffix: " : administration complète du syndicat — AGA, fonds de prévoyance, budget, charges communes, registre de copropriété, parties communes et suivi des obligations du Code civil du Québec." },
                 { label: "Gestion locative à Montréal", href: "/services/location", suffix: " : immeubles résidentiels et commerciaux — sélection des locataires, baux, perception des loyers, entretien, rapports financiers mensuels." },
                 { label: "Gestion Airbnb à Montréal", href: "/services/airbnb", suffix: " : tarification, réservations, voyageurs, ménage et conformité réglementaire." },
               ],
@@ -190,7 +190,7 @@ export const TRUST_PAGES: Record<TrustPageId, { fr: TrustPageLocale; en: TrustPa
             {
               kind: "ul",
               items: [
-                "Condo board management: full syndicate administration — AGM, reserve fund, annual budget, common fees, condo register, common elements, and Loi 141 compliance.",
+                "Condo board management: full syndicate administration — AGM, reserve fund, annual budget, common fees, condo register, common elements, and follow-up on Civil Code of Québec obligations.",
                 "Long-term rental management: tenant screening, leases, rent collection, maintenance, and monthly financial reporting.",
                 "Airbnb / short-term rental: pricing, bookings, guest operations, turnover cleaning, and regulatory compliance.",
               ],
@@ -436,7 +436,7 @@ export const TRUST_PAGES: Record<TrustPageId, { fr: TrustPageLocale; en: TrustPa
               items: [
                 { label: "RGCQ — Regroupement des gestionnaires et copropriétaires du Québec", href: "https://www.rgcq.org/" },
                 { label: "Code civil du Québec (RLRQ c. CCQ-1991)", href: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991" },
-                { label: "Loi sur la copropriété divise (RLRQ c. C-6.1)", href: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-6.1" },
+                { label: "Québec — règles de gestion des copropriétés (Lois 16 et 31)", href: "https://www.quebec.ca/habitation-territoire/achat-vente/condos-coproprietes/mesures-coproprietes" },
               ],
             },
           ],
@@ -527,7 +527,7 @@ export const TRUST_PAGES: Record<TrustPageId, { fr: TrustPageLocale; en: TrustPa
               items: [
                 { label: "RGCQ", href: "https://www.rgcq.org/" },
                 { label: "Civil Code of Québec (CCQ-1991)", href: "https://www.legisquebec.gouv.qc.ca/en/document/cs/CCQ-1991" },
-                { label: "Condominium Act (C-6.1)", href: "https://www.legisquebec.gouv.qc.ca/en/document/cs/C-6.1" },
+                { label: "Québec — divided co-ownership management rules (Laws 16 and 31, in French)", href: "https://www.quebec.ca/habitation-territoire/achat-vente/condos-coproprietes/mesures-coproprietes" },
               ],
             },
           ],

@@ -3,7 +3,7 @@
 > Gestion Velora is a bilingual (French/English) condo syndicate (syndicat de copropriété) management firm serving Greater Montreal, Quebec, Canada. Founded in 2025 by Arnaud Bellemare. Its core work is condo board administration: general meetings, reserve funds, Bill 16 (Loi 16) compliance, vendor management, and financial reporting. It also offers long-term residential rental management and Airbnb / short-term rental management as secondary services. It is a service-area business with no public street address. Phone: +1-514-777-1731. Email: info@gestionvelora.com.
 
 Homepage: [https://www.gestionvelora.com/](https://www.gestionvelora.com/)
-Last updated: 2026-10-14
+Last updated: 2026-11-29
 Languages: fr-CA, en-CA
 Contact: info@gestionvelora.com | +1-514-777-1731
 Jurisdiction: Quebec, Canada
@@ -193,7 +193,7 @@ Common questions answered by Gestion Velora:
 
 - **What does a condo board manager do in Quebec?** — Handles AGM preparation, budget drafting, fonds de prévoyance compliance under Bill 16, contractor oversight, and day-to-day owner communications. See: [FAQ (FR)](https://www.gestionvelora.com/#faq) / [FAQ (EN)](https://www.gestionvelora.com/en/#faq)
 - **Is an Airbnb permit required in Montreal?** — Yes. Short-term rentals in Montreal require a tourist accommodation permit from the CITQ (Corporation de l'industrie touristique du Québec). Gestion Velora handles permit compliance. See: [Airbnb permits blog post](https://www.gestionvelora.com/blog/airbnb-montreal-permis-reglementation)
-- **What are the reserve fund (fonds de prévoyance) obligations for Quebec condos?** — Bill 16 (2020) requires all syndicats to commission a reserve fund study and fund it progressively. See: [Fonds de prévoyance blog](https://www.gestionvelora.com/blog/fonds-prevoyance-copropriete-quebec)
+- **What are the reserve fund (fonds de prévoyance) obligations for Quebec condos?** — The reserve fund is required by Civil Code article 1071. Laws 16 (2019) and 31 (2024) and the regulation effective August 14, 2025 govern studies: existing syndicates have three years and one day, until August 15, 2028, for their first study, then a five-year renewal cycle. Official source: [Québec rules (French)](https://www.quebec.ca/habitation-territoire/achat-vente/condos-coproprietes/mesures-coproprietes). See: [Fonds de prévoyance blog](https://www.gestionvelora.com/blog/fonds-prevoyance-copropriete-quebec)
 - **What is the TAL and how does it affect landlords?** — The Tribunal administratif du logement is Quebec's rental authority handling lease disputes, rent increases, and eviction orders. See: [TAL](https://www.tal.gouv.qc.ca/)
 - **Does Gestion Velora serve areas outside Montreal?** — Yes: Laval, Longueuil, Brossard, Boucherville, Terrebonne, and other Greater Montreal municipalities. See: [Location pages hub](https://www.gestionvelora.com/locations)
 

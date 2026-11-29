@@ -561,7 +561,7 @@ export const en = {
       metaDescription:
         "Condo management in Montreal: AGM, budget, reserve fund and Loi 16. Typical published fee $33–$36 per unit/month. Request a quote.",
       description:
-        "Gestion Velora is a Montreal condo corporation management firm specializing in full condo board administration. We handle the administrative, financial, and technical management of your condo corporation: annual budget, common fees, reserve fund, annual general meeting (AGM), condo register, common area maintenance, and Loi 141 compliance. Our dedicated condo manager ensures full transparency for the board and every unit owner. Our team administers over 200 units across more than 10 buildings in Greater Montreal.",
+        "Gestion Velora is a Montreal condo corporation management firm specializing in full condo board administration. We handle the administrative, financial, and technical management of your condo corporation: annual budget, common fees, reserve fund, annual general meeting (AGM), condo register, common area maintenance, and follow-up on Civil Code of Québec obligations. Our dedicated condo manager ensures full transparency for the board and every unit owner. Our team administers over 200 units across more than 10 buildings in Greater Montreal.",
       offerings: [
         {
           title: "Condo corporation administration",
@@ -569,7 +569,7 @@ export const en = {
             "Convening and conducting the annual general meeting (AGM)",
             "Meeting minutes and condo register maintenance",
             "Board decision management",
-            "Condo corporation administration aligned with Loi 141 and the declaration",
+            "Condo corporation administration aligned with the Civil Code of Québec and the declaration",
           ],
           detailItems: [
             "Shared annual compliance calendar (AGM, budget, insurance, vendor contracts) with the board.",
@@ -655,7 +655,7 @@ export const en = {
         },
         {
           q: "How often should the reserve study be updated?",
-          a: "Best practice is periodic updates (often every three to five years depending on the building) so the reserve fund matches real replacement costs.",
+          a: "The reserve fund study (Civil Code, art. 1071) must be obtained every five years under the regulation effective August 14, 2025. Existing syndicates have a transition period of three years and one day, until August 15, 2028, for their first study. This cycle is separate from annual maintenance-log updates.",
         },
         {
           q: "Can owners access meeting minutes and budgets?",
@@ -667,7 +667,7 @@ export const en = {
         },
         {
           q: "What are the legal obligations of a condo board in Quebec?",
-          a: "A Quebec condo corporation must hold an annual general meeting (AGM), adopt a budget, collect common fees, maintain a reserve fund, keep the condo register up to date, and comply with Loi 141 on divided co-ownership. A professional condo management firm can handle all of these obligations on behalf of the board.",
+          a: "The Civil Code of Québec governs syndicate duties: annual meetings, budgets, common fees and the reserve fund (arts. 1071–1072), the register and document access (arts. 1070–1070.1), the maintenance log (art. 1070.2), insurance and the self-insurance fund (arts. 1071.1 and 1073). Law 141 reformed insurance; Laws 16 and 31 underpin the log and reserve fund study requirements. A manager assists the board, which retains its responsibilities.",
         },
         {
           q: "What is the difference between a condo management firm and self-management?",
@@ -675,7 +675,7 @@ export const en = {
         },
         {
           q: "What must the condo register contain?",
-          a: "The condo register must include the condo declaration, building by-laws, AGM and board meeting minutes, financial statements, current contracts, and inspection reports. Loi 141 requires it to be rigorously maintained and accessible to all unit owners.",
+          a: "Article 1070 of the Civil Code of Québec lists the declaration, building by-laws, minutes, written resolutions, financial statements, contracts, plans, maintenance log, reserve fund study and description of private portions, among other documents. Article 1070.1 governs consultation at reasonable hours in the presence of a director or designated person, and copies subject to reasonable fees. Applicable personal-information rules must also be respected.",
         },
       ],
     },
@@ -867,11 +867,11 @@ export const en = {
     "gestion-condo": {
       title: "Condo management in Montreal",
       subtitle: "Condo property manager for condo syndicates and unit owners in Montreal",
-      metaTitle: "Condo Management Montreal — budget & Loi 141 | Gestion Velora",
+      metaTitle: "Condo Management Montreal — budget & compliance | Gestion Velora",
       metaDescription:
         "Condo management in Montreal: daily administration, finances, maintenance, communication, and support for unit owners.",
       description:
-        "Looking for a condo management company in Montreal? Gestion Velora handles full condo administration: board governance, annual budget, reserve fund, common area maintenance, annual general meeting (AGM), and Loi 141 compliance. Our condo managers serve all Montreal neighbourhoods and the greater metropolitan area, covering more than 200 units backed by a 24/7 response team.",
+        "Looking for a condo management company in Montreal? Gestion Velora handles full condo administration: board governance, annual budget, reserve fund, common area maintenance, annual general meeting (AGM), and follow-up on Civil Code of Québec obligations. Our condo managers serve all Montreal neighbourhoods and the greater metropolitan area, covering more than 200 units backed by a 24/7 response team.",
       offerings: [
         {
           title: "Condo board administration",
@@ -879,12 +879,12 @@ export const en = {
             "Annual general meeting (AGM) preparation and facilitation",
             "Meeting minutes and condo register",
             "Declaration of co-ownership compliance",
-            "Loi 141 and municipal regulation compliance",
+            "Civil Code of Québec and municipal regulation follow-up",
           ],
           detailItems: [
             "Full AGM preparation: agenda, legal notices, minutes, and decision tracking.",
             "Ongoing maintenance of the condo register, accessible to the board at all times.",
-            "Regulatory monitoring to keep the condo in compliance with Loi 141 and applicable rules.",
+            "Regulatory monitoring: the Civil Code of Québec, maintenance logs and reserve fund studies (Laws 16 and 31), insurance (Law 141), and municipal rules.",
             "Single point of contact between the board, unit owners, and suppliers.",
           ],
         },
@@ -945,7 +945,7 @@ export const en = {
         },
         {
           q: "Is my condo too small to hire a professional manager?",
-          a: "No. We work with buildings from 6 units. For small condos, professional management is often even more valuable: board members have limited time and expertise, and management errors (insufficient reserve fund, Loi 141 non-compliance) can be costly.",
+          a: "No. We work with buildings from 6 units. For small condos, professional management is often even more valuable: board members have limited time and expertise, and management errors (insufficient reserve fund, unmet Civil Code obligations) can be costly.",
         },
         {
           q: "Can we switch condo management companies mid-year?",
