@@ -10,6 +10,7 @@ import { getLocalizedService, SERVICE_SLUGS, type ServiceSlug } from "../data/se
 import { getAirbnbServiceRules } from "../data/shortTermRentalRules";
 import { getServiceArticles } from "../data/serviceArticles";
 import { getServiceGeoSummary } from "../data/serviceGeoSummary";
+import { CondoPricingTables } from "../components/CondoPricingTables";
 
 function toAnchorId(title: string) {
   const slug = title
@@ -162,6 +163,12 @@ export function ServicePage() {
           </div>
         </div>
       </section>
+
+      {(service.slug === "syndicat-copropriete" || service.slug === "gestion-condo") && (
+        <div className="max-w-[90rem] mx-auto px-6 lg:px-16 py-12">
+          <CondoPricingTables locale={locale} />
+        </div>
+      )}
 
       <section className="max-w-[90rem] mx-auto px-6 lg:px-16 py-10" aria-labelledby="related-articles-heading">
         <h2 id="related-articles-heading" className="font-sans font-semibold text-xl text-nd-display mb-4">

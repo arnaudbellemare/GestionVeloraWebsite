@@ -6,6 +6,7 @@ import { ScrollReveal } from "../components/ScrollReveal";
 import { useGoToContact } from "../hooks/useGoToContact";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { getPricingContent } from "../data/pricing";
+import { CondoPricingTables } from "../components/CondoPricingTables";
 
 function setMeta(name: string, content: string, property = false) {
   const attr = property ? "property" : "name";
@@ -72,6 +73,7 @@ export function TarifsPage() {
               {pricing.syndicat.intro}
             </p>
           </ScrollReveal>
+          <div className="mb-12"><CondoPricingTables locale={locale} /></div>
           <div className="grid sm:grid-cols-3 gap-6">
             {pricing.syndicat.tiers.map((tier, i) => (
               <ScrollReveal key={tier.name} delay={i * 0.08}>

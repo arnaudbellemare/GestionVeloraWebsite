@@ -11,6 +11,12 @@ const expected = new Map([
   ["/en/", "2026-11-25"],
   ["/terms", "2026-08-30"],
   ["/en/terms", "2026-08-30"],
+  ["/tarifs", "2026-11-29"],
+  ["/en/tarifs", "2026-11-29"],
+  ["/services/syndicat-copropriete", "2026-11-29"],
+  ["/en/services/syndicat-copropriete", "2026-11-29"],
+  ["/services/gestion-condo", "2026-11-29"],
+  ["/en/services/gestion-condo", "2026-11-29"],
 ]);
 for (const [prefix, records] of [["blog", blogPosts], ["compare", COMPARISON_PAGES]] as const) {
   for (const record of records) {

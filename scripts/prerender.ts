@@ -19,6 +19,9 @@
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "fs";
 import { join } from "path";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { CondoPricingTables } from "../src/components/CondoPricingTables.js";
 
 // ---------------------------------------------------------------------------
 // Import app data sources directly — same source of truth as the React app
@@ -1574,6 +1577,7 @@ ${rules.sources.map((source) => `    <li><a href="${escapeHtml(source.url)}">${e
   ${svc.subtitle && svc.subtitle !== svc.title ? `<p>${escapeHtml(svc.title)}</p>` : ""}
   <p>${escapeHtml(svc.description)}</p>
 ${summaryHtml}
+${slug === "syndicat-copropriete" || slug === "gestion-condo" ? renderToStaticMarkup(createElement(CondoPricingTables, { locale })) : ""}
 ${rulesHtml}
 ${offeringHtml}
 ${faqHtml}
@@ -1730,6 +1734,7 @@ function buildTarifsMainHtml(locale: "fr" | "en"): string {
   <p>${escapeHtml(p.intro)}</p>
   <h2>${escapeHtml(p.syndicat.heading)}</h2>
   <p>${escapeHtml(p.syndicat.intro)}</p>
+${renderToStaticMarkup(createElement(CondoPricingTables, { locale }))}
 ${pricingTiersToHtml(p.syndicat.tiers, p.syndicat.highlightLabel)}
   <h2>${escapeHtml(p.location.heading)}</h2>
   <p>${escapeHtml(p.location.intro)}</p>

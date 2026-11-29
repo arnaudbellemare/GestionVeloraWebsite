@@ -66,3 +66,11 @@ justifie pas de rafraîchir toutes les dates. Vérification locale :
 Après `npm run build`, `npm run test:homepage` compare le titre, la FAQ et les
 chiffres FR/EN du HTML généré aux composants React. Ce contrôle fait aussi partie
 de `npm run seo:verify`. Les chiffres publiés sont dans `src/data/homepage.ts`.
+
+## Tableaux de prix de copropriété
+
+`src/data/condoPricing.ts` reprend les informations publiées sur `/tarifs` et la
+page du syndicat. Les montants par taille sont des exemples calculés, pas une
+grille de prix par tranche. Les prix manquants restent signalés. Après le build,
+`npm run test:pricing` vérifie les tableaux FR/EN, leurs calculs et la parité HTML,
+React et Markdown. Le contrôle est inclus dans `npm run seo:verify`.
