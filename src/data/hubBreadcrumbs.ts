@@ -28,6 +28,11 @@ const HUB_LABELS: Array<{ fr: string; en: string; label: Record<Locale, string> 
     en: RADAR_PATHS.en,
     label: { fr: "Immeubles à revenus à vendre", en: "Montreal income properties for sale" },
   },
+  {
+    fr: "/changer-de-gestionnaire-copropriete",
+    en: "/en/switching-condo-manager",
+    label: { fr: "Changer de gestionnaire", en: "Switching managers" },
+  },
   { fr: "/contact", en: "/en/contact", label: { fr: "Contact", en: "Contact" } },
   { fr: "/tarifs", en: "/en/tarifs", label: { fr: "Tarifs", en: "Pricing" } },
   { fr: "/about", en: "/en/about", label: { fr: "À propos", en: "About" } },

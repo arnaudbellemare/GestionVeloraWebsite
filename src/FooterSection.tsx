@@ -47,6 +47,7 @@ export const FooterSection = (): JSX.Element => {
     { label: t("footer.portailsSection"), to: "/#portails" },
     { label: t("footer.faq"), to: "/#faq" },
     { label: t("footer.tarifs"), to: "/tarifs" },
+    { label: locale === "en" ? "Switching managers" : "Changer de gestionnaire", to: "/changer-de-gestionnaire-copropriete" },
     { label: t("footer.insights"), to: "/blog" },
     { label: t("footer.contactLink"), to: "/contact" },
   ];

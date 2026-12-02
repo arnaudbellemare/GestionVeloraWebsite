@@ -327,18 +327,44 @@ export function trackBlogSelect(post: { slug: string; title: string }, listName:
   });
 }
 
+export type LeadDetails = {
+  /** Page or tool that sent the visitor to the form (estimator, transition, checklist...). */
+  lead_source?: string;
+  units?: number;
+  estimated_budget_low?: number;
+  estimated_budget_high?: number;
+  city?: string;
+  board_role?: string;
+  start_window?: string;
+};
+
 export function trackGenerateLead(data: {
   topic: string;
   inquiry: string;
   submit_method: "api" | "mailto";
-}) {
+} & LeadDetails) {
+  const { topic, inquiry, submit_method, ...details } = data;
+  const defined = Object.fromEntries(
+    Object.entries(details).filter(([, value]) => value !== undefined && value !== "")
+  );
   pushDataLayer({
-    event: data.submit_method === "api" ? "generate_lead" : "contact_email_draft_opened",
+    event: submit_method === "api" ? "generate_lead" : "contact_email_draft_opened",
     lead_type: "contact_form",
-    topic: data.topic,
-    inquiry: data.inquiry || "unspecified",
-    submit_method: data.submit_method,
+    topic,
+    inquiry: inquiry || "unspecified",
+    submit_method,
+    lead_source: details.lead_source ?? "direct",
+    ...defined,
   });
+}
+
+/** A completed estimate carried into the proposal request (qualified meetings per estimate). */
+export function trackEstimateHandoff(data: {
+  units: number;
+  estimated_budget_low: number;
+  estimated_budget_high: number;
+}) {
+  pushDataLayer({ event: "estimate_handoff", lead_source: "estimator", ...data });
 }
 
 export function trackAiSearch(data: {

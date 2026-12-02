@@ -20,6 +20,7 @@ import {
   REFERENCE_PAGE,
 } from "../data/plex-calculator";
 import { RADAR_META, RADAR_PATHS } from "../data/plex-radar";
+import { getTransitionContent, TRANSITION_PATHS } from "../data/transition";
 
 const _TITLE_SUFFIX = " | Gestion Velora";
 const _TITLE_MAX = 70;
@@ -265,6 +266,13 @@ export function PageMeta() {
       description = isEn
         ? "Contact Gestion Velora for condo board, rental, or Airbnb property management in Greater Montreal. Initial response within one business day."
         : "Contactez Gestion Velora pour la gestion de copropriété, location ou Airbnb dans le Grand Montréal. Première réponse sous un jour ouvrable.";
+    } else if (pathname === TRANSITION_PATHS.fr || pathname === TRANSITION_PATHS.en) {
+      const transition = getTransitionContent(isEn ? "en" : "fr");
+      title = transition.metaTitle;
+      description = transition.metaDescription;
+      keywords = isEn
+        ? "switching condo managers Montreal, change condo management company, condo manager transition, Gestion Velora"
+        : "changer de gestionnaire de copropriété, changement de gestionnaire condo Montréal, transition gestion copropriété, Gestion Velora";
     } else if (pathname === RADAR_PATHS.fr || pathname === RADAR_PATHS.en) {
       const meta = RADAR_META[isEn ? "en" : "fr"];
       title = buildTitle(meta.title);

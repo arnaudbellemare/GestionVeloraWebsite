@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { getPathWithoutLocale, addLocaleToPath } from "../i18n";
+import { translateRoute } from "../data/localized-routes";
 
 const SITE_URL = "https://www.gestionvelora.com";
 
@@ -8,9 +9,12 @@ export function HreflangLinks() {
   const { pathname } = useLocation();
 
   useEffect(() => {
+    // A few routes carry a different slug per locale (plex tools, the
+    // transition page); each alternate must point at that locale's own slug.
     const pathWithoutLocale = getPathWithoutLocale(pathname);
-    const frUrl = SITE_URL + (pathWithoutLocale === "/" ? "/" : pathWithoutLocale);
-    const enPath = addLocaleToPath(pathWithoutLocale, "en");
+    const frPath = translateRoute(pathWithoutLocale, "fr");
+    const frUrl = SITE_URL + (frPath === "/" ? "/" : frPath);
+    const enPath = addLocaleToPath(translateRoute(pathWithoutLocale, "en"), "en");
     const enUrl = SITE_URL + (enPath === "/en" ? "/en/" : enPath);
 
     const removeExisting = () => {

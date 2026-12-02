@@ -7,16 +7,18 @@ import { COMPARISON_PAGES } from "../src/data/comparisons.js";
 
 const origin = "https://www.gestionvelora.com";
 const expected = new Map([
-  ["/", "2026-11-25"],
-  ["/en/", "2026-11-25"],
+  ["/", "2026-12-01"],
+  ["/en/", "2026-12-01"],
   ["/terms", "2026-08-30"],
   ["/en/terms", "2026-08-30"],
-  ["/tarifs", "2026-11-29"],
-  ["/en/tarifs", "2026-11-29"],
-  ["/services/syndicat-copropriete", "2026-11-29"],
-  ["/en/services/syndicat-copropriete", "2026-11-29"],
-  ["/services/gestion-condo", "2026-11-29"],
-  ["/en/services/gestion-condo", "2026-11-29"],
+  ["/tarifs", "2026-12-01"],
+  ["/en/tarifs", "2026-12-01"],
+  ["/services/syndicat-copropriete", "2026-12-01"],
+  ["/en/services/syndicat-copropriete", "2026-12-01"],
+  ["/services/gestion-condo", "2026-12-01"],
+  ["/en/services/gestion-condo", "2026-12-01"],
+  ["/changer-de-gestionnaire-copropriete", "2026-12-01"],
+  ["/en/switching-condo-manager", "2026-12-01"],
 ]);
 for (const [prefix, records] of [["blog", blogPosts], ["compare", COMPARISON_PAGES]] as const) {
   for (const record of records) {

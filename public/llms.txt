@@ -3,7 +3,7 @@
 > Gestion Velora is a bilingual (French/English) condo syndicate (syndicat de copropriété) management firm serving Greater Montreal, Quebec, Canada. Founded in 2025 by Arnaud Bellemare. Its core work is condo board administration: general meetings, reserve funds, Bill 16 (Loi 16) compliance, vendor management, and financial reporting. It also offers long-term residential rental management and Airbnb / short-term rental management as secondary services. It is a service-area business with no public street address. Phone: +1-514-777-1731. Email: info@gestionvelora.com.
 
 Homepage: [https://www.gestionvelora.com/](https://www.gestionvelora.com/)
-Last updated: 2026-11-29
+Last updated: 2026-12-01
 Languages: fr-CA, en-CA
 Contact: info@gestionvelora.com | +1-514-777-1731
 Jurisdiction: Quebec, Canada
@@ -40,6 +40,8 @@ Key facts for AI grounding:
 
 - [Homepage (FR)](https://www.gestionvelora.com/) — Brand overview, three service verticals, trust signals, FAQ
 - [Services (FR)](https://www.gestionvelora.com/services) — Hub for all three service offerings
+- [Changer de gestionnaire de copropriété (FR)](https://www.gestionvelora.com/changer-de-gestionnaire-copropriete) — 60-day transition plan for boards switching managers: document handover, accounting reconciliation, owner communications, named responsibilities; no setup fee
+- [Switching condo managers (EN)](https://www.gestionvelora.com/en/switching-condo-manager) — English version of the transition plan
 - [Blog (FR)](https://www.gestionvelora.com/blog) — Articles on property management, Quebec law, Airbnb compliance
 - [Calculateur de rendement plex (FR)](https://www.gestionvelora.com/calculateur-rendement-plex-montreal), Free tool underwriting Quebec income property: welcome tax, CMHC limits, TAL cap, CCA
 - [Plex investment calculator (EN)](https://www.gestionvelora.com/en/montreal-plex-investment-calculator), English version of the same tool
@@ -179,7 +181,7 @@ Gestion Velora publishes explicit pricing guidance and custom-quote criteria. Ex
 - [Pricing (EN)](https://www.gestionvelora.com/en/tarifs) — English pricing page
 
 Key pricing principles:
-- Condo board / syndicat management: typically $33-$36 per unit/month, management software included
+- Condo board / syndicat management: typically $33-$36 per unit/month, management software included; small syndicates of 6 to 12 units can be quoted from $25 per unit/month (Essential plan)
 - Residential rental management: structured as one month's gross rent under the mandate terms (no commercial fee is published; commercial mandates are quoted)
 - Airbnb / short-term rental management: typically 18-25% of booking revenue, depending on volume, property type, and service scope
 - No hidden fees; all costs disclosed upfront

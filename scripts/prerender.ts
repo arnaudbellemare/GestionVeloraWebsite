@@ -67,6 +67,7 @@ import {
   REFERENCE_FIGURES,
 } from "../src/data/plex-calculator.js";
 import { RADAR_FAQ, RADAR_META, RADAR_METRIC_DEFS, RADAR_PATHS } from "../src/data/plex-radar.js";
+import { getTransitionContent, TRANSITION_PATHS } from "../src/data/transition.js";
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -246,6 +247,7 @@ const NAV_LABELS = {
     blog: "Blogue — gestion immobilière au Québec",
     calculator: "Calculateur de rendement plex Montréal",
     radar: "Immeubles à revenus à vendre à Montréal",
+    transition: "Changer de gestionnaire de copropriété",
     trust: "À propos et transparence",
     about: "À propos de Gestion Velora",
     sources: "Sources et références",
@@ -271,6 +273,7 @@ const NAV_LABELS = {
     blog: "Blog — property management in Quebec",
     calculator: "Montreal plex investment calculator",
     radar: "Montreal income properties for sale",
+    transition: "Switching condo managers",
     trust: "About and transparency",
     about: "About Gestion Velora",
     sources: "Sources and references",
@@ -308,6 +311,7 @@ function buildSiteNavHtml(locale: "fr" | "en"): string {
       [`${p}/blog`, t.blog],
       [calculatorPath, t.calculator],
       [locale === "en" ? "/en/montreal-income-properties-for-sale" : "/immeubles-a-revenus-a-vendre-montreal", t.radar],
+      [TRANSITION_PATHS[locale], t.transition],
     ]),
     group([
       [`${p}/about`, t.about],
@@ -1756,6 +1760,57 @@ ${faq}
 </main>`;
 }
 
+/** Same copy as src/pages/TransitionPage.tsx (both read src/data/transition.ts). */
+function buildTransitionMainHtml(locale: "fr" | "en"): string {
+  const lang = locale === "fr" ? "fr-CA" : "en-CA";
+  const c = getTransitionContent(locale);
+  const contactHref = `${localizePath("/contact", locale)}?topic=proposal&source=transition#contact-form`;
+  const list = (items: string[], indent = "  ") =>
+    items.map((item) => `${indent}  <li>${escapeHtml(item)}</li>`).join("\n");
+  const facts = c.facts
+    .map((fact) => `    <div><dt>${escapeHtml(fact.label)}</dt><dd>${escapeHtml(fact.value)}</dd></div>`)
+    .join("\n");
+  const milestones = c.milestones
+    .map(
+      (m) => `  <section id="transition-${m.id}">
+    <h3>${escapeHtml(m.title)}</h3>
+    <p>${escapeHtml(m.when)}</p>
+    <ul>
+${list(m.items, "    ")}
+    </ul>
+    <p>${escapeHtml(m.owner)}</p>
+  </section>`,
+    )
+    .join("\n");
+  const faq = c.faq.map((item) => `  <h3>${escapeHtml(item.q)}</h3>\n  <p>${escapeHtml(item.a)}</p>`).join("\n");
+  return `<main lang="${lang}">
+  <h1>${escapeHtml(c.h1)}</h1>
+  <p>${escapeHtml(c.lead)}</p>
+  <dl>
+${facts}
+  </dl>
+  <h2>${escapeHtml(c.signalsHeading)}</h2>
+  <p>${escapeHtml(c.signalsIntro)}</p>
+  <ul>
+${list(c.signals)}
+  </ul>
+  <h2>${escapeHtml(c.planHeading)}</h2>
+  <p>${escapeHtml(c.planIntro)}</p>
+${milestones}
+  <h2>${escapeHtml(c.boardHeading)}</h2>
+  <p>${escapeHtml(c.boardIntro)}</p>
+  <ul>
+${list(c.boardItems)}
+  </ul>
+  <h2>${escapeHtml(c.faqHeading)}</h2>
+${faq}
+  <h2>${escapeHtml(c.ctaHeading)}</h2>
+  <p>${escapeHtml(c.ctaBody)}</p>
+  <p><a href="${contactHref}">${escapeHtml(c.ctaPrimary)}</a> · <a href="${localizePath("/tarifs", locale)}">${escapeHtml(c.ctaPricing)}</a> · <a href="${locale === "en" ? "/en/" : "/"}#calculateur">${escapeHtml(c.ctaEstimator)}</a></p>
+  <p>${escapeHtml(c.updatedLabel)} <time datetime="${c.dateModified}">${escapeHtml(c.updatedDate)}</time>.</p>
+</main>`;
+}
+
 function trustBlocksToPrerenderHtml(blocks: TrustBlock[], maxBlocks: number): string {
   const parts: string[] = [];
   let n = 0;
@@ -2556,6 +2611,25 @@ function buildRoutes(): RouteConfig[] {
     pageSchemas: null,
     prerenderMainInner: buildTarifsMainHtml("en"),
   });
+
+  // --- Switching condo managers (transition plan) ---
+  for (const loc of ["fr", "en"] as const) {
+    const transition = getTransitionContent(loc);
+    const url = `${SITE_URL}${TRANSITION_PATHS[loc]}`;
+    routes.push({
+      path: TRANSITION_PATHS[loc],
+      locale: loc,
+      frPath: TRANSITION_PATHS.fr,
+      enPath: TRANSITION_PATHS.en,
+      title: transition.metaTitle,
+      description: transition.metaDescription,
+      keywords: loc === "en"
+        ? "switching condo managers Montreal, change condo management company, condo manager transition, Gestion Velora"
+        : "changer de gestionnaire de copropriété, changement de gestionnaire condo Montréal, transition gestion copropriété, Gestion Velora",
+      pageSchemas: buildFaqPageSchema(transition.faq, url, loc),
+      prerenderMainInner: buildTransitionMainHtml(loc),
+    });
+  }
 
   // --- Location pages (generated from CITIES × LOCATION_SERVICES × 2 languages) ---
   routes.push(...buildLocationRoutes());

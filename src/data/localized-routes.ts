@@ -15,6 +15,7 @@ export const LOCALIZED_ROUTE_PAIRS: ReadonlyArray<readonly [fr: string, en: stri
   ["/calculateur-rendement-plex-montreal", "/montreal-plex-investment-calculator"],
   ["/guide-achat-plex-montreal", "/montreal-plex-buyer-guide"],
   ["/immeubles-a-revenus-a-vendre-montreal", "/montreal-income-properties-for-sale"],
+  ["/changer-de-gestionnaire-copropriete", "/switching-condo-manager"],
 ] as const;
 
 /**

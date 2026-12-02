@@ -32,6 +32,9 @@ const VideoPage = lazy(() => import("./pages/VideoPage").then((m) => ({ default:
 const PlexCalculatorPage = lazy(() => import("./pages/PlexCalculatorPage"));
 const PlexReferencePage = lazy(() => import("./pages/PlexReferencePage"));
 const PlexRadarPage = lazy(() => import("./pages/PlexRadarPage"));
+const TransitionPage = lazy(() =>
+  import("./pages/TransitionPage").then((m) => ({ default: m.TransitionPage })),
+);
 
 function RouteFallback() {
   return (
@@ -153,6 +156,14 @@ function App() {
                   }
                 />
                 <Route path="immeubles-a-revenus-a-vendre-montreal" element={<Suspense fallback={<RouteFallback />}><PlexRadarPage /></Suspense>} />
+                <Route
+                  path="changer-de-gestionnaire-copropriete"
+                  element={
+                    <Suspense fallback={<RouteFallback />}>
+                      <TransitionPage />
+                    </Suspense>
+                  }
+                />
                 <Route path="faq" element={<Navigate to="/#faq" replace />} />
                 <Route
                   path="tarifs"
@@ -318,6 +329,14 @@ function App() {
                   }
                 />
                 <Route path="montreal-income-properties-for-sale" element={<Suspense fallback={<RouteFallback />}><PlexRadarPage /></Suspense>} />
+                <Route
+                  path="switching-condo-manager"
+                  element={
+                    <Suspense fallback={<RouteFallback />}>
+                      <TransitionPage />
+                    </Suspense>
+                  }
+                />
                 <Route path="faq" element={<Navigate to="/en/#faq" replace />} />
                 <Route
                   path="tarifs"

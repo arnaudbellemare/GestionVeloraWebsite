@@ -12,6 +12,7 @@ import { useLocale } from "../context/LocaleContext";
 import { useGoToContact } from "../hooks/useGoToContact";
 import { getPostBySlug, getRelatedPosts, type BlogTable, type RichParagraph } from "../data/blog";
 import { LeadCaptureSection } from "../components/LeadCaptureSection";
+import { BoardPlanningCta } from "../components/BoardPlanningCta";
 import { getLocalizedService, SERVICE_SLUGS } from "../data/services";
 
 function toHeadingId(value: string): string {
@@ -309,7 +310,7 @@ export function BlogPostPage() {
           </ScrollReveal>
         )}
 
-        {post.slug !== "checklist-loi-16-syndicat-copropriete" && <LeadCaptureSection variant="blog" />}
+        {post.slug === "checklist-loi-16-syndicat-copropriete" ? <BoardPlanningCta /> : <LeadCaptureSection variant="blog" />}
 
         {/* ── Author bio — visible EEAT signal for Google quality raters ── */}
         <ScrollReveal delay={0.15}>

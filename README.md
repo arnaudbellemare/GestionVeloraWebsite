@@ -75,6 +75,11 @@ grille de prix par tranche. Les prix manquants restent signalés. Après le buil
 `npm run test:pricing` vérifie les tableaux FR/EN, leurs calculs et la parité HTML,
 React et Markdown. Le contrôle est inclus dans `npm run seo:verify`.
 
+Depuis le 1er décembre 2026, les petits syndicats de 6 à 12 unités peuvent être
+tarifés dès 25 $ par unité par mois (forfait Essentiel). Les constantes
+`SMALL_SYNDICATE_RATE` et `SMALL_SYNDICATE_MAX_UNITS` de `src/data/condoPricing.ts`
+alimentent les tableaux, l’estimateur de la page d’accueil et le test.
+
 ## Références juridiques en copropriété
 
 Revue du 29 novembre 2026 : le registre et sa consultation relèvent des articles

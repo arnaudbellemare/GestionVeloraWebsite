@@ -22,7 +22,8 @@ function rows(html: string): string[][] {
   return [...html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)]
     .map((m) => [...m[1].matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/g)].map((c) => text(c[1])));
 }
-const examples = [[6,198,216],[12,396,432],[20,660,720],[50,1650,1800],[100,3300,3600]];
+// Small syndicates (6 to 12 units) can be quoted from $25; larger buildings keep the $33 floor.
+const examples = [[6,25,150,216],[12,25,300,432],[20,33,660,720],[50,33,1650,1800],[100,33,3300,3600]];
 for (const locale of ["fr","en"] as const) {
   for (const path of ["tarifs","services/syndicat-copropriete"]) {
     const route = `${locale === "en" ? "en/" : ""}${path}`;
@@ -33,7 +34,8 @@ for (const locale of ["fr","en"] as const) {
       const actual=rows(size).slice(1);
       const money=new Intl.NumberFormat(locale === "fr" ? "fr-CA" : "en-CA",{style:"currency",currency:"CAD",maximumFractionDigits:0});
       const range=(low:number,high:number)=>text(`${money.format(low)} ${locale === "fr" ? "à" : "to"} ${money.format(high)}`);
-      assert.deepEqual(actual,examples.map(([units,low,high])=>[String(units),range(33,36),range(low,high)]));
+      assert.deepEqual(actual,examples.map(([units,rate,low,high])=>[String(units),range(rate,36),range(low,high)]));
+      assert.ok(text(html).includes(locale === "fr" ? "25 $ par unité par mois" : "$25 per unit per month"),"Small-syndicate rate must be visible");
       assert.equal((size.match(/scope="col"/g)??[]).length,3,"Size table needs column headers");
       assert.equal((scope.match(/scope="col"/g)??[]).length,3,"Scope table needs column headers");
       assert.equal((size.match(/scope="row"/g)??[]).length,5,"Each size needs a row header");

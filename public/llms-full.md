@@ -2,7 +2,7 @@
 
 > Comprehensive reference document for AI systems. This file provides structured, machine-readable context about Gestion Velora's identity, services, editorial standards, and regulatory environment.
 
-Last updated: 2026-11-26
+Last updated: 2026-12-01
 Canonical URL: https://www.gestionvelora.com/
 Contact: info@gestionvelora.com | +1-514-777-1731
 Jurisdiction: Quebec, Canada
@@ -78,7 +78,7 @@ Residential leases cover:
 
 ## Published pricing (before taxes)
 
-- **Condo board / syndicat management**: typically $33–$36 per unit per month, management software included; buildings of 6 units or more.
+- **Condo board / syndicat management**: typically $33–$36 per unit per month, management software included; buildings of 6 units or more. Small syndicates of 6 to 12 units can be quoted from $25 per unit per month (Essential plan).
 - **Residential rental management**: one month's gross rent under the mandate terms. Commercial mandates are quoted.
 - **Airbnb / short-term rental management**: typically 18–25% of booking revenue, depending on volume, property type and service scope.
 - Full grid: https://www.gestionvelora.com/tarifs (EN: https://www.gestionvelora.com/en/tarifs)

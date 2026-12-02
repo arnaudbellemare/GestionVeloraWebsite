@@ -59,6 +59,7 @@ function buildAllRoutes(): RouteEntry[] {
     ["/calculateur-rendement-plex-montreal", "/en/montreal-plex-investment-calculator"],
     ["/guide-achat-plex-montreal", "/en/montreal-plex-buyer-guide"],
     ["/immeubles-a-revenus-a-vendre-montreal", "/en/montreal-income-properties-for-sale"],
+    ["/changer-de-gestionnaire-copropriete", "/en/switching-condo-manager"],
   ];
   for (const [fr, en] of staticPairs) {
     const images = fr === "/" ? HOMEPAGE_IMAGE_PATHS : undefined;

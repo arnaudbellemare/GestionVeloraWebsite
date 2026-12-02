@@ -34,13 +34,13 @@ const EN: PricingContent = {
   syndicat: {
     heading: "Condo board management",
     intro:
-      "Per unit per month, minimum 6-unit buildings. Typical range is $33–$36 per unit depending on mandate specifics, management software included.",
+      "Per unit per month, minimum 6-unit buildings. Typical range is $33–$36 per unit depending on mandate specifics, management software included. Small syndicates of 6 to 12 units can be quoted from $25 per unit per month.",
     highlightLabel: "Most popular",
     tiers: [
       {
         name: "Essential",
-        priceNote: "Typically $33–$36 / unit / month",
-        description: "Core condo board administration for small buildings (up to 12 units). Final pricing depends on mandate specifics.",
+        priceNote: "From $25 / unit / month for 6 to 12 units",
+        description: "Core condo board administration for small syndicates (6 to 12 units). We can go down to $25 per unit per month depending on the mandate; the usual $33–$36 range applies to fuller mandates.",
         features: [
           "Management software included",
           "Annual general assembly",
@@ -127,6 +127,10 @@ const EN: PricingContent = {
         a: "No. Onboarding, file transfer, and portal setup are included in your first month at no additional cost.",
       },
       {
+        q: "Is there a lower rate for small syndicates?",
+        a: "Yes. For syndicates of 6 to 12 units, the Essential plan can go down to $25 per unit per month, before taxes, management software included. The written quote confirms the rate for your mandate.",
+      },
+      {
         q: "Is there a minimum contract duration?",
         a: "Most mandates are 12-month agreements, renewable annually. We also offer month-to-month arrangements for smaller portfolios.",
       },
@@ -146,13 +150,13 @@ const FR: PricingContent = {
   syndicat: {
     heading: "Gestion de syndicat de copropriété",
     intro:
-      "Par unité par mois, immeubles de 6 unités minimum. Fourchette habituelle : 33 $ à 36 $ / unité selon les spécificités du mandat, logiciel de gestion inclus.",
+      "Par unité par mois, immeubles de 6 unités minimum. Fourchette habituelle : 33 $ à 36 $ / unité selon les spécificités du mandat, logiciel de gestion inclus. Les petits syndicats de 6 à 12 unités peuvent être tarifés dès 25 $ par unité par mois.",
     highlightLabel: "Le plus populaire",
     tiers: [
       {
         name: "Essentiel",
-        priceNote: "Généralement 33 $ à 36 $ / unité / mois",
-        description: "Administration de base pour petits syndicats (jusqu'à 12 unités). Montant selon les spécificités du mandat.",
+        priceNote: "Dès 25 $ / unité / mois pour 6 à 12 unités",
+        description: "Administration de base pour petits syndicats (6 à 12 unités). Nous pouvons descendre à 25 $ par unité par mois selon le mandat; la fourchette habituelle de 33 $ à 36 $ s'applique aux mandats plus complets.",
         features: [
           "Logiciel de gestion inclus",
           "Assemblée générale annuelle",
@@ -237,6 +241,10 @@ const FR: PricingContent = {
       {
         q: "Y a-t-il des frais d'intégration ou de démarrage ?",
         a: "Non. L'intégration, le transfert de dossiers et la configuration du portail sont inclus dans votre premier mois sans frais supplémentaires.",
+      },
+      {
+        q: "Y a-t-il un tarif réduit pour les petits syndicats ?",
+        a: "Oui. Pour les syndicats de 6 à 12 unités, le forfait Essentiel peut descendre à 25 $ par unité par mois, avant taxes, logiciel de gestion inclus. La soumission écrite confirme le tarif de votre mandat.",
       },
       {
         q: "Quelle est la durée minimale du contrat ?",

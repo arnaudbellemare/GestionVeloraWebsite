@@ -1,10 +1,12 @@
 /** Page revision dates are editorial facts, never build timestamps or file mtimes. */
-// 3a1475b (2026-11-25): homepage fee calculator and FAQ pricing changed in FR/EN.
-export const HOMEPAGE_DATE_MODIFIED = "2026-11-25";
+// 2026-12-01: homepage estimator and FAQ now publish the $25 small-syndicate rate (FR/EN).
+export const HOMEPAGE_DATE_MODIFIED = "2026-12-01";
 // 3baa14b (2026-08-30): the published terms' explicit revision date.
 export const TERMS_EFFECTIVE_DATE = "2026-08-30";
-// 2026-11-29: added verified condo pricing, budget examples, and scope tables.
-export const CONDO_PRICING_DATE_MODIFIED = "2026-11-29";
+// 2026-12-01: small syndicates (6 to 12 units) can be quoted from $25/unit/month; tables and FAQ updated.
+export const CONDO_PRICING_DATE_MODIFIED = "2026-12-01";
+// 2026-12-01: published the condo manager transition plan page (FR/EN).
+export const TRANSITION_DATE_MODIFIED = "2026-12-01";
 
 type DatedPage = { slug: string; dateModified: string };
 
@@ -24,6 +26,8 @@ export function buildPageModifiedDates(
     ["/en/services/syndicat-copropriete", CONDO_PRICING_DATE_MODIFIED],
     ["/services/gestion-condo", CONDO_PRICING_DATE_MODIFIED],
     ["/en/services/gestion-condo", CONDO_PRICING_DATE_MODIFIED],
+    ["/changer-de-gestionnaire-copropriete", TRANSITION_DATE_MODIFIED],
+    ["/en/switching-condo-manager", TRANSITION_DATE_MODIFIED],
   ]);
   for (const [prefix, pages] of [["blog", posts], ["compare", comparisons]] as const) {
     for (const page of pages) {

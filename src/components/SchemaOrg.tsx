@@ -27,6 +27,7 @@ import { RADAR_FAQ, RADAR_META, RADAR_PATHS } from "../data/plex-radar";
 import { getComparisonBySlug } from "../data/comparisons";
 import { buildComparisonSchemas } from "../data/comparisonSchema";
 import { getHubBreadcrumbLabel } from "../data/hubBreadcrumbs";
+import { getTransitionContent, TRANSITION_PATHS } from "../data/transition";
 
 const HOMEPAGE_CITATIONS = [
   {
@@ -128,6 +129,14 @@ export function SchemaOrg() {
     const isCalculator = path === CALCULATOR_PATHS.fr || path === CALCULATOR_PATHS.en;
     const isGuide = path === REFERENCE_PATHS.fr || path === REFERENCE_PATHS.en;
     const isRadar = path === RADAR_PATHS.fr || path === RADAR_PATHS.en;
+    const isTransition = path === TRANSITION_PATHS.fr || path === TRANSITION_PATHS.en;
+
+    if (isTransition && hubBreadcrumb) {
+      const url = `${SITE_URL}${path}`;
+      const faq = buildFaqPageSchema(getTransitionContent(isEn ? "en" : "fr").faq, url, isEn ? "en" : "fr");
+      injectSchema(faq ? [hubBreadcrumb, faq] : [hubBreadcrumb]);
+      return () => removePageSchema();
+    }
 
     if (isRadar) {
       const loc = isEn ? "en" : "fr";
