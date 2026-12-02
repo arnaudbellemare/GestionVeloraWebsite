@@ -24,7 +24,7 @@ Use saved filters (exact names depend on GSC UI version):
 |---------|--------|
 | **Branded** | Queries containing `Gestion Velora`, `Velora`, common misspellings you observe. |
 | **Non-branded** | All queries minus branded filter—demand capture health. |
-| **AI-related** | If your property shows AI Overview / AI Mode columns or filters, track impressions/clicks separately—**export weekly**; do not compare to third-party tools without labeling source. |
+| **AI-related** | Search Console > Performance > *Generative AI* report: impressions, clicks and CTR per page for AI Overviews / AI Mode (clicks and CTR since 2026-12-01). Not in the API: **export the table weekly from the UI**; do not compare to third-party tools without labeling source. |
 
 **Annotation discipline:** On each production deploy, add a chart note: `deploy: <git-sha>; areas: <e.g. location templates, FAQ schema>`.
 

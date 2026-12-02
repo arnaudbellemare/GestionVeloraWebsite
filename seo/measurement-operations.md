@@ -23,7 +23,13 @@ session source/medium, but `ai_referral_visit` provides a stable reporting group
 Perplexity, ChatGPT, Gemini, Copilot, and Claude.
 
 AI referral counts are a lower bound: native apps and privacy controls can remove the referrer.
-Google AI Overview and AI Mode visits remain combined with ordinary Web search reporting.
+Google AI Overview and AI Mode visits are still part of ordinary Web search in GA4, but Search
+Console's Generative AI performance report (Search and Discover) shows their impressions, clicks
+and CTR per page since 2026-12-01 (impressions since June 2026). The Search Analytics API does
+not expose that report as of 2026-12-02, so the export script below cannot fetch it: export the
+table from the Search Console UI and file it next to the API exports. Query groups with impression
+share (5 ranges, only above 100 impressions per group) are rolling out gradually in the Insights
+report. Source: https://developers.google.com/search/blog/2026/12/search-generative-ai-insights
 
 ## Search Console exports and weekly opportunity audit
 

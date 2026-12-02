@@ -25,7 +25,8 @@ npm run dev
 
 - **GA4** : rapports *Acquisition* > *Traffic acquisition* (organic) et *Pages et écrans* pour les landing *insights* (chemins `/blog/*`). Vérifier que les `page_view` SPA sont bien enregistrés après navigation.
 - **Google Search Console** : performances par requête (impressions, clics) et pages ; surveiller les anomalies d’indexation.
-- **AEO / citations** : pas de tableau de bord natif ; échantillonner des requêtes cibles et noter présence dans résultats enrichis / AEO (outils externes ou revue manuelle).
+- **Google AI Overviews / AI Mode** : rapport *Generative AI performance* de Search Console (impressions depuis juin 2026, clics et CTR depuis le 1er décembre 2026, par page). L’API Search Analytics n’expose pas ces données au 2 décembre 2026 : `npm run seo:gsc-export` ne les couvre pas, exporter le tableau depuis l’interface. Les groupes de requêtes IA du rapport *Insights* se déploient graduellement; la part d’impressions n’apparaît qu’au-delà de 100 impressions par groupe. Source : https://developers.google.com/search/blog/2026/12/search-generative-ai-insights
+- **Autres moteurs (ChatGPT, Perplexity, Claude, Gemini)** : pas de tableau de bord natif ; échantillonner des requêtes cibles et noter la présence (outils externes ou revue manuelle), plus l’événement GA4 `ai_referral_visit`.
 
 ## GA4 / GTM event mapping
 
